@@ -1,0 +1,39 @@
+{
+  "name": "bobinarium",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "effect-tsgo patch --no-typescript --oxlint && lefthook install",
+    "dev": "pnpm --parallel --filter './apps/*' run dev",
+    "build": "pnpm -r run build",
+    "api:generate": "node tooling/generate.mjs",
+    "api:check": "node tooling/generate.mjs --check",
+    "typecheck": "tsc -p apps/api && tsc -p apps/web && tsc -p packages/core && tsc -p packages/design && tsc -p packages/api-client",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "knip": "knip",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "vitest run integration",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm knip && pnpm api:check && pnpm test"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "catalog:dev",
+    "@commitlint/config-conventional": "catalog:dev",
+    "@effect/tsgo": "catalog:dev",
+    "@effect/vitest": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "effect": "catalog:",
+    "knip": "catalog:dev",
+    "lefthook": "catalog:dev",
+    "oxfmt": "catalog:dev",
+    "oxlint": "catalog:dev",
+    "oxlint-tsgolint": "catalog:dev",
+    "typed-openapi": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vitest": "catalog:dev"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

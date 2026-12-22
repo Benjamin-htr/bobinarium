@@ -1,0 +1,52 @@
+import { relative, resolve, dirname } from "node:path"
+import { readFileSync } from "node:fs"
+
+export function checkImport(file, source, reexport) {
+  const [, kind, name, local] = /^(apps|packages)\/([^/]+)\/(.+)$/.exec(file) ?? []
+  if (!kind) return
+  const root = kind + "/" + name
+  if (reexport) {
+    const pkg = JSON.parse(readFileSync(root + "/package.json", "utf8"))
+    if (!Object.values(pkg.exports ?? {}).includes("./" + local))
+      return "Keep re-exports at declared public entry points."
+  }
+  if (source.startsWith(".")) {
+    const target = relative(process.cwd(), resolve(dirname(file), source))
+    if (!target.startsWith(root + "/")) return "Import another package via its public exports."
+  }
+  if (source.startsWith("@bobinarium/")) {
+    const dependency = source.split("/")[1]
+    if (
+      kind === "packages" ||
+      ![
+        "core",
+        ...(name === "web"
+          ? ["api-client", "design"]
+          : file.endsWith(".test.ts")
+            ? ["api-client"]
+            : []),
+      ].includes(dependency)
+    )
+      return "This dependency violates the workspace boundary."
+  }
+}
+export default {
+  meta: { name: "bobinarium" },
+  rules: {
+    boundaries: {
+      create(context) {
+        const file = relative(process.cwd(), context.filename)
+        function inspect(node) {
+          if (!node.source) return
+          const message = checkImport(file, node.source.value, node.type !== "ImportDeclaration")
+          if (message) context.report({ node, message })
+        }
+        return {
+          ImportDeclaration: inspect,
+          ExportAllDeclaration: inspect,
+          ExportNamedDeclaration: inspect,
+        }
+      },
+    },
+  },
+}
