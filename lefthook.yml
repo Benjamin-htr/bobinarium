@@ -1,0 +1,8 @@
+pre-commit:
+  jobs:
+    - name: staged-check
+      run: node tooling/staged.mjs
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: pnpm exec commitlint --edit "{1}"

@@ -1,0 +1,11 @@
+{
+  "semi": false,
+  "ignorePatterns": [
+    "specs/**",
+    "**/dist/**",
+    ".tmp/**",
+    "packages/api-client/src/generated.ts",
+    "packages/api-client/openapi.json",
+    "pnpm-lock.yaml"
+  ]
+}
