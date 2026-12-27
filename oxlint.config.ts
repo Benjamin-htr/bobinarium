@@ -8,6 +8,7 @@ export default defineConfig({
   ignorePatterns: ["specs/**", "**/dist/**", ".tmp/**", "packages/api-client/src/generated.ts"],
   rules: {
     ...recommended.rules,
+    "effecttsgo/unstable-api-usage": "off",
     "bobinarium/boundaries": "error",
     ...staged.rules,
     "typescript/switch-exhaustiveness-check": "error",
