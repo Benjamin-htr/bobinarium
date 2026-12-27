@@ -35,7 +35,7 @@ if (files.length) {
       })
     run("oxfmt", ["--check", "-c", resolve(".oxfmtrc.json"), "."])
     if (files.some((file) => /\.[cm]?[jt]sx?$/.test(file)))
-      run("oxlint", ["-c", resolve("tooling/oxlint-staged.json"), "--disable-nested-config", "."])
+      run("oxlint", ["-c", resolve("tooling/oxlint-staged.ts"), "--disable-nested-config", "."])
   } finally {
     snapshot.remove()
   }
