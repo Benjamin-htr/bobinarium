@@ -1,0 +1,9 @@
+{
+  "ignore": ["packages/api-client/src/generated.ts"],
+  "workspaces": {
+    ".": { "entry": ["tooling/*.mjs", "tooling/*.test.mjs", "*.config.{ts,js}"] },
+    "apps/api": { "entry": ["src/*.test.ts"] },
+    "apps/web": { "entry": ["src/main.ts", "src/*.test.ts"] },
+    "packages/*": { "entry": ["src/**/*.test.ts"] }
+  }
+}

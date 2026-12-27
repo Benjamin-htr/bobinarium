@@ -1,0 +1,18 @@
+{
+  "name": "@bobinarium/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@bobinarium/api-client": "workspace:*",
+    "@bobinarium/design": "workspace:*",
+    "effect": "catalog:",
+    "yumcss": "catalog:"
+  },
+  "devDependencies": {
+    "vite": "catalog:dev"
+  }
+}

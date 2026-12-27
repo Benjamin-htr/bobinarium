@@ -1,0 +1,8 @@
+{
+  "name": "@bobinarium/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./collection": "./src/collection/index.ts"
+  }
+}
