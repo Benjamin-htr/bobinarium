@@ -37,6 +37,7 @@ Build the foundation of a DVD and Blu-ray library. Demonstrate an HTTP round tri
 ## Follow-up
 
 - [DEFERRED] Implement offline storage, synchronization and PWA installation in the next pilot.
+- [CANDIDATE] At the start of offline synchronization, [reevaluate LemmaScript on the actual retry rule](0002-test-strategy.md#offline-synchronization-follow-up).
 - [OPEN] Which storage engine and synchronization protocol should the pilot use?
 - [MUST] The pilot must reopen 2,000 works offline, distinguish two films named Knock and preserve an addition across restarts.
 - [MUST] The server must deduplicate retries so a lost response never creates a second copy.

@@ -17,13 +17,17 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:integration": "vitest run integration",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm knip && pnpm api:check && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm knip && pnpm api:check && pnpm test",
+    "test:explore": "vitest run --mode explore",
+    "test:mutation": "node tooling/mutation.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "catalog:dev",
     "@commitlint/config-conventional": "catalog:dev",
     "@effect/tsgo": "catalog:dev",
     "@effect/vitest": "catalog:dev",
+    "@stryker-mutator/core": "catalog:dev",
+    "@stryker-mutator/vitest-runner": "catalog:dev",
     "@types/node": "catalog:dev",
     "effect": "catalog:",
     "knip": "catalog:dev",
