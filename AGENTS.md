@@ -18,3 +18,7 @@ Read the [plans](plans/README.md) for architectural decisions. Use [adopt-from-r
 ## Verification
 
 Use pnpm. Reference runtime dependencies with `catalog:` and development-only tools with `catalog:dev`. After HTTP contract changes, run `pnpm api:generate` and inspect the diff. Regenerate artifacts from source instead of editing them by hand. Start with focused tests, then run `pnpm check` and `pnpm build`. Report any limits on verification. Follow Conventional Commits.
+
+For new tests, identify the regression each one detects. For changes to business rules, data integrity or their tests, follow [risk-based verification](docs/testing.md#risk-based-verification). Run `pnpm test:mutation` at the end of the task. Include indirectly affected modules with `--module`. On develop, keep the starting commit for `--base` if you make commits.
+
+For each proposed mutation exception, delegate the review to a second agent in a fresh context. Request an independent assessment before sharing your rationale. Record the verdict locally and summarize it in the PR. Ask a human to resolve disagreements. Report verification as incomplete if the comparison or independent review is missing.

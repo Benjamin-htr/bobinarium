@@ -32,3 +32,5 @@ Use `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `style`, `build`, `ci`, `
 Lefthook checks a snapshot of staged content with Oxfmt and a lightweight Oxlint configuration. It leaves the index intact. Commitlint checks the message structure. Reviewers check language and clarity.
 
 Run `pnpm check` and `pnpm build` before merging. Resolve generated client conflicts in the HTTP source, then run `pnpm api:generate`. Describe the change, checks and limitations in the pull request.
+
+For changes affecting business rules or data integrity, follow [risk-based verification](docs/testing.md#risk-based-verification). In the PR, summarize the relevant risks, the evidence that tests detect them, new findings fixed and any exceptions with their rationale and independent verdict. Note incomplete checks. Keep raw reports and replay data local.
