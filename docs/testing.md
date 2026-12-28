@@ -9,7 +9,7 @@ Keep tests next to the code they exercise. Use Vitest for pure functions and `@e
 
 Import the shared test host and Story from `effect/ui/testing`. Import HTML helpers from `effect/ui/html/testing`.
 
-For a visual check, keep `pnpm dev` running, run `pnpm build`, then `pnpm --filter @bobinarium/web exec vite preview`. Open the printed address. Check the ticket, status and retry button. These checks require no Playwright setup.
+For a visual check, keep `pnpm dev` running, run `pnpm build`, then `pnpm --filter @bobinarium/web exec vite preview`. Open the printed address. Follow the [Guichet review](frontend.md) and check the ticket and retry button at `/status` when relevant. These checks require no Playwright setup.
 
 ## Risk-based verification
 

@@ -1,0 +1,35 @@
+import type { Html } from "effect/ui/html"
+import { icon } from "../icon/icon.ts"
+import * as styles from "./search-field.styles.ts"
+export function search<M>(
+  h: Html.H<M>,
+  options: {
+    readonly value: string
+    readonly placeholder: string
+    readonly clear: string
+    readonly scan: string
+    readonly change: (text: string) => M
+  },
+) {
+  return h.div.class(styles.root).children(
+    icon(h, "search", styles.leading),
+    h.input
+      .class(styles.input)
+      .attr("type", "search")
+      .attr("placeholder", options.placeholder)
+      .attr("aria-label", options.placeholder)
+      .value(options.value)
+      .on("input", ({ value }) => options.change(value)),
+    options.value
+      ? h.button
+          .class(styles.action)
+          .attr("aria-label", options.clear)
+          .on("click", options.change(""))
+          .children(icon(h, "close"))
+      : h.button
+          .class(styles.action)
+          .disabled(true)
+          .attr("aria-label", options.scan)
+          .children(icon(h, "scan")),
+  )
+}

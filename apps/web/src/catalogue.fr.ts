@@ -1,0 +1,17 @@
+export const labels = {
+  navigation: "Navigation et filtres",
+  name: "Catalogue Guichet",
+  foundation: "Fondations",
+  input: "Saisie et validation",
+  actions: "Actions et sélection",
+  badges: "Badges et messages",
+  cards: "Cartes et listes",
+  missing: "Masquer l’affiche",
+  long: "Titre long",
+  box: "Badge coffret",
+  large: "Agrandir le texte",
+  compact: "Grille compacte",
+  sample: "Le fabuleux destin d’une très longue aventure à travers le cinéma",
+  back: "Ouvrir la vidéothèque",
+  samplePanel: "Exemple de panneau de filtres",
+}

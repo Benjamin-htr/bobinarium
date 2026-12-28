@@ -1,9 +1,27 @@
 # Frontend
 
-`Health.ts` defines the model, messages, command and view. Updates are pure. `main.ts` provides the HTTP client through the command Layer and mounts the component. The status region announces changes. The button stays disabled during requests.
+## Guichet
 
-Import component primitives from `effect/ui` and browser APIs from `effect/ui/html`. The npm package `effect` supplies both. Keep the platform and test packages aligned when upgrading Effect.
+The official Doop canvas (`bEn9RStzHL`, page `3p_imw8ou0`) defines the visual reference. Use the Guichet design system page, keeping the backup separate. Check the current boards before each visual change. Review differences against [the foundations](https://doop.design/i/JE-Mgepdbb.png?scale=1) before changing typed values in `packages/design`. Never import canvas values automatically.
 
-Declare static classes with `css.class` next to the component. The Vite plugin extracts them into `yumcss:css`. Keep platform-independent design values in `@bobinarium/design/tokens`. The ticket also uses CSS for responsive layout and pseudo-elements.
+- Keep platform-independent values in `@bobinarium/design/tokens`. The YumCSS preset emits scoped variables. `guichet.ts` loads local fonts.
+- Choose semantic foreground and surface pairs from `packages/design/src/semantic.ts`. Check new pairs in `semantic.test.ts`. Keep raw values in `values.ts` and import through `@bobinarium/design/tokens`. Web conditions, globals and the single CSS instance live in `packages/ui/src/styling`.
+- Group a component by name under `packages/ui/src/components`. Keep its Effect UI view beside its `*.styles.ts` file. Name independent parts and attach classes directly, as in `search-field`. Select static variants by key, as in `badge`. Combine components with direct imports and expose the public API from `src/index.ts`. Screens stay in the app.
+- Put web presentation in `@bobinarium/ui`. Use the original Guichet SVGs. On cream, use a stamp-red mark and burgundy wordmark with clear space of at least one quarter of the mark width. Author missing symbols in the same style.
+- Author all styles in TypeScript with the strict YumCSS preset in `packages/ui/src/styling/preset.ts`. Reserve globals for document defaults and token variables. Use static `css.class` calls, typed conditions for responsive and interaction states, and named palettes for badge colors. Keep masks and pseudo-elements in these styles. Only generated CSS and third-party font stylesheets enter the build.
+- Keep shared artwork in `packages/ui/public/art`. Vite serves it under `/art/`. Check the production preview for missing assets and token values. YumCSS converts camelCase custom property names to kebab-case.
+- Keep the engine, analyzer and Oxlint plugin on the same release. Run `pnpm lint` for extraction checks. Project Codex sessions can inspect styles with the YumCSS MCP server configured in `.codex/config.toml`. Use `pnpm yumcss:mcp` to launch it manually over stdio.
+- Prefer `effect/ui/kit` for behavior. Keep the state of Switch and Drawer in the owning screen. The kit handles focus, dismissal and swiping. Keep simple views pure. Recheck all three behaviors on Effect upgrades.
+- `apps/web` supplies French labels and accessible names from dictionaries, prepares display data, owns drafts and runs storage commands. Only local display preferences survive reload. A denied or invalid storage read falls back to defaults. The UI remains usable if a write fails.
+- The library uses fictional data. Some covers reference external images from Doop. Missing images have a local fallback. Disabled controls represent deferred flows. The API diagnostic remains at `/status`.
 
-Verify extracted styles in the compiled app. Check UI upgrades with in-memory tests and a browser preview.
+## Manual review for agents
+
+Run `pnpm dev`. Compare the [component board](https://doop.design/i/a5kb2lv6Ye.png?scale=1) with `/guichet` and the [grid](https://doop.design/i/XK0j419U5N.png?scale=2) with `/`. The catalogue is development-only. Exercise the affected variants, including long titles, missing art, badges and disabled states. Catalogue adjustments must leave saved preferences unchanged.
+
+1. Compare three columns at 390 × 844. Check 360, 820 and 1440 px, text zoom, large text with compact covers and access to the last result above navigation.
+2. Focus the search field and check the full inset outline. Open Add, inspect the four preview options and dismiss with Escape. Check both namesakes by title, then narrow by year. Compare the [filter sheet](https://doop.design/i/0PWKjZ-ypc.png?scale=2). Selecting films in a box set should preview one work. Verify dismissal preserves applied criteria and applying updates the grid. Check search with paused filters and unknown sort values.
+3. Target WCAG 2.2 AA. Inspect contrast, target sizes, visible keyboard focus, tab order, accessible names, roles and announcements with a screen reader. Test entry, focus containment, Escape, swipe and focus return for sheets. Record untested checks. Manual spot checks do not certify compliance.
+4. Run focused tests, `pnpm check` and `pnpm build`. Open the Vite preview and verify styles and catalogue exclusion. Avoid automated screenshots and pixel comparisons.
+
+Summarize boards, widths, interactions, differences and verification limits in the PR. Keep regression tests focused on observable behavior.

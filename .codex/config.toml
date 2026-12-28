@@ -1,0 +1,3 @@
+[mcp_servers.yumcss]
+command = "pnpm"
+args = ["exec", "yumcss-analyze", "mcp", "--root", "."]

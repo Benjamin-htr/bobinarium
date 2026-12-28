@@ -15,6 +15,8 @@ export function checkImport(file, source, reexport) {
     if (!target.startsWith(root + "/")) return "Import another package via its public exports."
   }
   if (source.startsWith("@bobinarium/")) {
+    if (root === "packages/ui" && source === "@bobinarium/design/tokens") return
+    if (root === "apps/web" && ["@bobinarium/ui", "@bobinarium/ui/css"].includes(source)) return
     const dependency = source.split("/")[1]
     if (
       kind === "packages" ||

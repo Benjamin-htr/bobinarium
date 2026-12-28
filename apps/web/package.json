@@ -8,7 +8,10 @@
   },
   "dependencies": {
     "@bobinarium/api-client": "workspace:*",
-    "@bobinarium/design": "workspace:*",
+    "@bobinarium/ui": "workspace:*",
+    "@fontsource-variable/dm-sans": "catalog:",
+    "@fontsource-variable/fraunces": "catalog:",
+    "@fontsource/ibm-plex-mono": "catalog:",
     "effect": "catalog:",
     "yumcss": "catalog:"
   },

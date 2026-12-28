@@ -12,8 +12,11 @@ allowBuilds:
 # Used at runtime by at least one workspace.
 catalog:
   "@effect/platform-node": "4.2.1"
+  "@fontsource-variable/dm-sans": ^6.0.0
+  "@fontsource-variable/fraunces": ^6.0.0
+  "@fontsource/ibm-plex-mono": ^6.0.0
   effect: "4.2.1"
-  yumcss: "0.2.2"
+  yumcss: "0.2.6"
 
 # Development tools and test dependencies only.
 catalogs:
@@ -25,6 +28,8 @@ catalogs:
     "@stryker-mutator/core": 10.2.0
     "@stryker-mutator/vitest-runner": 10.2.0
     "@types/node": "24"
+    "@yumcss/analyze": 0.2.6
+    "@yumcss/lint-plugin": 0.2.6
     knip: "6.57.0"
     lefthook: "2.3.3"
     oxfmt: "0.83.0"

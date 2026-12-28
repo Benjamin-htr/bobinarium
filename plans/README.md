@@ -6,6 +6,7 @@ Keep plans for architectural changes, migrations and major features here. Number
 | -------------------------------------------------- | --------- |
 | [0001 · Initialization](0001-initialization.md)    | completed |
 | [0002 · Risk-based testing](0002-test-strategy.md) | completed |
+| [0003 · Guichet](0003-guichet.md)                  | completed |
 
 ## Decision tags
 
