@@ -9,7 +9,7 @@ Start with the [frontend guide](../../../docs/frontend.md) and the affected scre
 
 ## Trace the interaction
 
-- Identify the current Doop frame and its component states. Compare at the same viewport and text size. Prefer the official board over backup explorations. If the frame is unavailable, state which evidence you used and leave fidelity unverified.
+- Identify the current Doop frame and its component states. Compare at the same viewport and text size. Start from the official board. Give current product feedback and documented Guichet decisions priority. Check the frontend guide for intentional differences before reporting regressions. If the frame is unavailable, state which evidence you used and leave fidelity unverified.
 - Check the component in the catalogue and its real composition. A drawer opened from the dark navigation can inherit the wrong foreground even when a standalone example looks correct. Check its title, close control, content and focus return.
 - Decide who owns each state. The screen supplies localized labels, messages and data. A Guichet component renders those inputs and delegates keyboard, focus and dismissal behavior to the relevant Effect UI primitive. Keep unsupported actions visibly distinguishable from working ones.
 

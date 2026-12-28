@@ -1,4 +1,5 @@
 import type { Html } from "effect/ui/html"
+import { frame } from "../field/field.styles.ts"
 import { icon } from "../icon/icon.ts"
 import * as styles from "./search-field.styles.ts"
 export function search<M>(
@@ -11,7 +12,7 @@ export function search<M>(
     readonly change: (text: string) => M
   },
 ) {
-  return h.div.class(styles.root).children(
+  return h.div.class(frame, styles.root).children(
     icon(h, "search", styles.leading),
     h.input
       .class(styles.input)

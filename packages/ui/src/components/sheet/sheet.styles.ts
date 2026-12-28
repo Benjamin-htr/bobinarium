@@ -50,7 +50,7 @@ export const sheet = css.class({
   backgroundColor: "canvas",
   width: "min(100%, 36rem)",
   maxHeight: "94dvh",
-  borderTop: "4px double",
+  borderTop: "1px solid",
   padding: "8px var(--gutter) 0",
   display: "flex",
   flexDirection: "column",

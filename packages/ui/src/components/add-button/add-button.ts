@@ -1,4 +1,5 @@
 import type { Html } from "effect/ui/html"
+import { press } from "../button/button.styles.ts"
 import { sheet, type Panel } from "../sheet/sheet.ts"
 import * as styles from "./add-button.styles.ts"
 const methods = ["/art/barcode.svg", "/art/jacket.svg", "/art/catalogue.svg", "/art/manual.svg"]
@@ -17,7 +18,7 @@ export function addButton<M>(
     ...panel,
     label: labels.add,
     closeLabel: labels.close,
-    hostClass: styles.addHost,
+    hostClass: styles.addHost + " " + press,
     triggerClass: styles.add,
     trigger: [
       h.span

@@ -1,7 +1,11 @@
 import { css } from "../../styling/css.ts"
 export const mast = css.class({
-  borderTop: "6px double",
-  borderBottom: "2px dashed",
+  paddingTop: "6px",
+  paddingBottom: "2px",
+  backgroundImage: "repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)",
+  backgroundSize: "100% 2px",
+  backgroundPosition: "bottom",
+  backgroundRepeat: "no-repeat",
   backgroundColor: "accent",
   color: "onAccent",
   marginBottom: "14px",

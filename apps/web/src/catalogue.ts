@@ -5,6 +5,7 @@ import {
   Badge,
   addButton,
   choice,
+  field,
   layout,
   logo,
   navigation,
@@ -35,6 +36,8 @@ const State = Schema.Struct({
   selected: Schema.Boolean,
   open: Schema.Boolean,
   query: Schema.String,
+  title: Schema.String,
+  year: Schema.String,
 })
 const Message = UiSchema.TaggedEnum({ Change: { value: State } })
 const definition = Html.component({ name: "Catalogue", model: State, message: Message })
@@ -51,6 +54,8 @@ const Catalogue = definition.make({
     selected: false,
     open: false,
     query: "",
+    title: "",
+    year: "",
   }),
   update: { Change: ($, { value }) => $.set(value) },
   view: definition.view((h, m) => {
@@ -102,6 +107,22 @@ const Catalogue = definition.make({
         h.fieldset(
           h.legend(labels.selection),
           choice(h, labels.example, m.selected, edit({ selected: !m.selected })),
+        ),
+        h.h2(labels.fields),
+        h.div.class(samples.samples).children(
+          field(h, {
+            label: labels.title,
+            placeholder: labels.titleHint,
+            value: m.title,
+            change: (title) => edit({ title }),
+          }),
+          field(h, {
+            label: t.fields.year,
+            placeholder: labels.yearHint,
+            digits: 4,
+            value: m.year,
+            change: (year) => edit({ year }),
+          }),
         ),
         h.h2(labels.foundation),
         h.div

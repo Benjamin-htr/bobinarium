@@ -65,7 +65,7 @@ export const globals = {
   },
   'html:has([data-size="1"])': { fontSize: "112.5%" },
   'html:has([data-size="2"])': { fontSize: "125%" },
-  ":where([data-guichet]) fieldset :is(label, button)": {
+  ":where([data-guichet]) fieldset :is(label:has(input[type=checkbox]), button)": {
     display: "inline-flex",
     alignItems: "center",
     fontSize: "0.875em",

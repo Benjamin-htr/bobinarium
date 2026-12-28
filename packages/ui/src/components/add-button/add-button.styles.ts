@@ -20,9 +20,6 @@ export const addHost = css.class({
   minWidth: "min(132px, 38%)",
   display: "flex",
   justifyContent: "center",
-  filter: "drop-shadow(0 3px 0 rgb(84 29 45 / 28%))",
-  motion: { transition: "filter 120ms ease-out" },
-  _hasActive: { filter: "none" },
 })
 export const methods = css.class({
   display: "grid",

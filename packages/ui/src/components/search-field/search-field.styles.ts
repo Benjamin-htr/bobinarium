@@ -2,15 +2,8 @@ import { css } from "../../styling/css.ts"
 export const root = css.class({
   display: "flex",
   alignItems: "center",
-  minHeight: "50px",
-  borderBlock: "1px solid",
-  backgroundColor: "fieldSurface",
-  color: "fieldText",
-  boxShadow: "0 3px var(--shadow)",
   position: "relative",
   _focusWithin: { boxShadow: "inset 0 0 0 2px var(--field-focus), 0 3px 0 var(--shadow)" },
-  _hover: { backgroundColor: "fieldHover" },
-  motion: { transition: "box-shadow 150ms ease-out, background-color 150ms ease-out" },
   _after: {
     content: '""',
     position: "absolute",
@@ -20,7 +13,7 @@ export const root = css.class({
   },
 })
 export const leading = css.class({
-  marginInline: "14px",
+  marginInline: "13px 14px",
   "--icon-width": "20px",
   "--icon-height": "20px",
 })

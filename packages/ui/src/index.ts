@@ -1,5 +1,5 @@
 export * as layout from "./layout.ts"
-export { years } from "./layout.ts"
+export { field } from "./components/field/field.ts"
 export { interactions } from "./styling/interactions.ts"
 export { icon } from "./components/icon/icon.ts"
 export { logo } from "./components/logo/logo.ts"

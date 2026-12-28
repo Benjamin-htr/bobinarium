@@ -33,7 +33,3 @@ export const noResults = css.class({
   _descendant_icon: { width: "4rem", color: "emphasis" },
   _p: { marginBlock: "var(--gap)" },
 })
-export const years = css.class({
-  _label: { flex: 1, minWidth: "6rem" },
-  _input: { border: "none", background: "none", width: "100%", font: "600 1em var(--mono)" },
-})

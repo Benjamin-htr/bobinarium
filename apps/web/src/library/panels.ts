@@ -1,4 +1,4 @@
-import { years, button, choice, icon, sheet, toggle } from "@bobinarium/ui"
+import { field, button, choice, icon, sheet, toggle } from "@bobinarium/ui"
 import type { Html } from "effect/ui/html"
 import { works } from "./fixtures.ts"
 import { fr as t } from "./fr.ts"
@@ -41,17 +41,13 @@ export function filters(h: H, m: Model) {
     )
   }
   function year(key: "min" | "max", label: string) {
-    return h.label(
+    return field(h, {
       label,
-      h.input
-        .attr("inputmode", "numeric")
-        .attr("maxlength", "4")
-        .attr("placeholder", t[key])
-        .value(draft[key])
-        .on("input", ({ value }) =>
-          change({ value: { ...draft, [key]: value.replace(/\D/g, "") } }),
-        ),
-    )
+      placeholder: t[key],
+      digits: 4,
+      value: draft[key],
+      change: (value) => change({ value: { ...draft, [key]: value } }),
+    })
   }
   const n = m.paused ? 0 : count(m.filters)
   return sheet(h, {
@@ -66,9 +62,7 @@ export function filters(h: H, m: Model) {
       group("fmt"),
       toggle(h, t.box, draft.box, (box) => change({ value: { ...draft, box } })),
       group("genre"),
-      h.fieldset
-        .class(years)
-        .children(h.legend(t.fields.year), year("min", t.from), year("max", t.to)),
+      h.fieldset(h.legend(t.fields.year), year("min", t.from), year("max", t.to)),
       group("source"),
       h.footer(
         button(h, t.resetDraft, change({ value: clear })),

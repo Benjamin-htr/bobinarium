@@ -13,9 +13,9 @@ export const navigation = css.class({
     content: '""',
     position: "absolute",
     inset: "-4px 0 auto",
-    height: "5px",
+    height: "4px",
     background:
-      "repeating-linear-gradient(90deg, var(--inverse) 0 7px, transparent 7px 12px), var(--canvas)",
+      "repeating-linear-gradient(90deg, var(--inverse) 0 4px, transparent 4px 12px), var(--canvas)",
   },
   _children: {
     width: "min(33%, 12rem)",
