@@ -25,3 +25,28 @@ export function radioCard<M>(
       label,
     )
 }
+
+export function segmentedControl<M>(
+  h: Html.H<M>,
+  options: {
+    readonly label: string
+    readonly value: string
+    readonly items: readonly { readonly value: string; readonly label: string }[]
+    readonly change: (value: string) => M
+  },
+) {
+  return h.div
+    .attr("role", "group")
+    .attr("aria-label", options.label)
+    .class(styles.segments)
+    .children(
+      ...options.items.map((item) =>
+        h.button
+          .attr("type", "button")
+          .class(styles.segment, item.value === options.value ? styles.active : "")
+          .attr("aria-pressed", item.value === options.value ? "true" : "false")
+          .on("click", options.change(item.value))
+          .children(item.label),
+      ),
+    )
+}

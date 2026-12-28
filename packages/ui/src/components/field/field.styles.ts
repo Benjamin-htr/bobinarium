@@ -5,7 +5,7 @@ export const field = css.class({
   flexDirection: "column",
   alignItems: "flex-start",
   minWidth: "0",
-  flex: "1 1 7rem",
+
   cursor: "text",
   position: "relative",
   _focusWithin: { _span: { backgroundColor: "fieldFocus" } },
@@ -72,4 +72,12 @@ export const input = css.class({
     boxShadow: "inset 0 0 0 1.5px var(--field-focus), 0 2px var(--shadow)",
   },
   _placeholder: { color: "fieldText", opacity: 0.7, fontWeight: 400 },
+})
+
+export const host = css.class({ minWidth: "0", flex: "1 1 7rem" })
+export const error = css.class({
+  color: "emphasis",
+  fontSize: "0.875em",
+  fontWeight: 650,
+  paddingTop: "8px",
 })

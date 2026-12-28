@@ -62,12 +62,9 @@ export function filters(h: H, m: Model) {
       group("source"),
       h.footer(
         button(h, t.resetDraft, change({ value: clear })),
-        button(
-          h,
-          t.results(select(works, m.query, draft, m.sort).length),
-          Msg.ApplyFilters(),
-          true,
-        ),
+        button(h, t.results(select(works, m.query, draft, m.sort).length), Msg.ApplyFilters(), {
+          tone: "ink",
+        }),
       ),
     ),
   })
@@ -111,7 +108,10 @@ export function sort(h: H, m: Model) {
           ),
         ),
       ),
-      h.footer(button(h, t.cancel, Msg.Dismiss()), button(h, t.apply, Msg.ApplySort(), true)),
+      h.footer(
+        button(h, t.cancel, Msg.Dismiss()),
+        button(h, t.apply, Msg.ApplySort(), { tone: "ink" }),
+      ),
     ),
   })
 }
@@ -140,7 +140,10 @@ export function display(h: H, m: Model) {
     content: h.div(
       scale("size", t.sizes),
       scale("density", t.densities),
-      h.footer(button(h, t.cancel, Msg.Dismiss()), button(h, t.apply, Msg.ApplyDisplay(), true)),
+      h.footer(
+        button(h, t.cancel, Msg.Dismiss()),
+        button(h, t.apply, Msg.ApplyDisplay(), { tone: "ink" }),
+      ),
     ),
   })
 }

@@ -5,345 +5,244 @@ import {
   Badge,
   checkbox,
   radioCard,
-  notice,
-  masthead,
-  addButton,
-  choice,
   field,
   layout,
-  logo,
-  navigation,
-  toolbar,
   toggle,
-  card,
-  formatBadge,
   search,
   button,
   sheet,
-  icon,
+  iconButton,
+  buttonGroup,
+  segmentedControl,
+  tabs,
 } from "@bobinarium/ui"
-import { fr as t } from "./library/fr.ts"
-import { works } from "./library/fixtures.ts"
-
-import { labels } from "./catalogue.fr.ts"
+import { labels as t } from "./catalogue.fr.ts"
 import * as samples from "./samples.ts"
 
 const sections = [
-  "input",
-  "addButton",
   "buttons",
+  "icons",
   "fields",
-  "selectionGroup",
+  "selection",
   "switches",
-  "modal",
-  "header",
-  "actions",
+  "segments",
+  "tabs",
   "badges",
-  "messages",
-  "empty",
-  "cards",
-  "navigation",
-  "foundation",
+  "modal",
 ] as const
-const formats = ["DVD", "Blu-ray", "4K UHD"] as const
 const State = Schema.Struct({
-  profile: Schema.Boolean,
-  modal: Schema.Boolean,
-  empty: Schema.Boolean,
-  descending: Schema.Boolean,
-  formats: Schema.Array(Schema.String),
-  pendingFormats: Schema.Array(Schema.String),
-  missing: Schema.Boolean,
-  long: Schema.Boolean,
-  box: Schema.Boolean,
-  large: Schema.Boolean,
-  compact: Schema.Boolean,
-  adding: Schema.Boolean,
-  ticket: Schema.Boolean,
-  draft: Schema.Boolean,
-  selected: Schema.Boolean,
-  open: Schema.Boolean,
+  count: Schema.Finite,
+  saved: Schema.Finite,
   query: Schema.String,
   title: Schema.String,
   year: Schema.String,
+  selected: Schema.Array(Schema.Finite),
+  draft: Schema.NullOr(Schema.Array(Schema.Finite)),
+  size: Schema.Finite,
+  large: Schema.Boolean,
+  period: Schema.String,
+  tab: Schema.String,
 })
 const Message = UiSchema.TaggedEnum({ Change: { value: State } })
 const definition = Html.component({ name: "Catalogue", model: State, message: Message })
 const Catalogue = definition.make({
   init: () => ({
-    profile: false,
-    modal: false,
-    empty: true,
-    descending: false,
-    formats: ["DVD"],
-    pendingFormats: [],
-    missing: false,
-    long: false,
-    box: false,
-    large: false,
-    compact: false,
-    adding: false,
-    ticket: false,
-    draft: false,
-    selected: false,
-    open: false,
+    count: 1,
+    saved: 1,
     query: "",
     title: "",
     year: "",
+    selected: [0],
+    draft: null,
+    size: 1,
+    large: false,
+    period: "0",
+    tab: "0",
   }),
   update: { Change: ($, { value }) => $.set(value) },
   view: definition.view((h, m) => {
     const edit = (patch: Partial<typeof m>) => Message.Change({ value: { ...m, ...patch } })
-    const heading = (key: (typeof sections)[number]) => h.h2.attr("id", key).children(labels[key])
-    const checkboxes = (key: "formats" | "pendingFormats") =>
+    const heading = (key: (typeof sections)[number]) =>
+      h.h2.attr("id", key).children(
+        h.span
+          .class(samples.number)
+          .attr("aria-hidden", "true")
+          .children(String(sections.indexOf(key) + 1).padStart(2, "0")),
+        t[key],
+      )
+    const checkboxes = (key: "selected" | "draft") =>
       h.fieldset(
-        h.legend(t.categories.fmt),
-        ...formats.map((label) => {
-          const list = m[key]
-          const checked = list.includes(label)
+        h.legend(t.multiple),
+        ...t.options.map((label, i) => {
+          const list = m[key] ?? []
+          const checked = list.includes(i)
           return checkbox(
             h,
             label,
             checked,
-            edit({ [key]: checked ? list.filter((x) => x !== label) : [...list, label] }),
+            edit({ [key]: checked ? list.filter((x) => x !== i) : [...list, i] }),
           )
         }),
       )
-    const dismiss = edit({ open: false })
-    const controls = (keys: readonly ("large" | "compact" | "long" | "box" | "missing")[]) =>
-      keys.map((key) => toggle(h, labels[key], m[key], (v) => edit({ [key]: v })))
-    const sample = {
-      title: "Alien",
-      poster: works[0]?.poster,
-      wrap: false,
-      missing: t.missing,
-      box: undefined,
-      year: 1979,
-      format: "Blu-ray",
-    }
+    const dismiss = edit({ draft: null })
+    const clear = edit({ count: 0 })
+    const add = edit({ count: m.count + 1 })
     return h.main
-      .class(layout.guichet, samples.catalogue, layout.container)
+      .class(samples.catalogue, layout.container)
       .attr("data-size", m.large ? "2" : "0")
-      .attr("data-density", m.compact ? "0" : "1")
       .children(
-        logo(h),
-        h.h1.class(samples.title).children(labels.name),
-        h.a.attr("href", "/").children(labels.back),
+        h.header
+          .class(samples.header)
+          .children(
+            h.h1.class(samples.title).children(t.name),
+            h.a.attr("href", "/").children(t.back),
+          ),
         h.nav
           .class(samples.index)
-          .attr("aria-label", labels.index)
+          .attr("aria-label", t.index)
           .children(
             ...sections.map((key) =>
               h.a
                 .class(samples.link)
                 .attr("href", "#" + key)
-                .children(labels[key]),
+                .children(t[key]),
             ),
           ),
-        heading("input"),
-        search(h, {
-          value: m.query,
-          placeholder: t.search,
-          clear: t.clear,
-          scan: t.scan,
-          change: (query) => edit({ query }),
-        }),
-        heading("addButton"),
-        h.div.class(samples.ticket).children(
-          addButton(h, t, {
-            key: "ticket-preview",
-            open: m.ticket,
-            show: edit({ ticket: true }),
-            dismiss: edit({ ticket: false }),
-          }),
-        ),
         heading("buttons"),
         h.div
-          .class(samples.samples)
+          .class(samples.stack)
           .children(
-            button(h, t.cancel, edit({ selected: false })),
-            button(h, t.apply, edit({ selected: true }), true),
+            h.output
+              .attr("aria-live", "polite")
+              .children(t.counter, " · ", String(m.count), " / ", t.saved, " · ", String(m.saved)),
+            buttonGroup(
+              h,
+              t.buttons,
+              button(h, t.cancel, edit({ count: m.saved })),
+              button(h, t.apply, edit({ saved: m.count }), { tone: "ink" }),
+            ),
+            buttonGroup(
+              h,
+              t.buttons,
+              button(h, t.add, add, { tone: "coral", compact: true }),
+              button(h, t.remove, clear, { tone: "danger", compact: true }),
+              button(h, t.disabled, clear, { tone: "ink", disabled: true, compact: true }),
+            ),
           ),
-        h.fieldset(
-          h.legend(labels.selection),
-          choice(h, labels.example, m.selected, edit({ selected: !m.selected })),
+        heading("icons"),
+        buttonGroup(
+          h,
+          t.icons,
+          iconButton(h, t.remove, "minus", edit({ count: m.count - 1 }), {
+            disabled: m.count <= 0,
+          }),
+          h.output.class(samples.counter).attr("aria-label", t.counter).children(String(m.count)),
+          iconButton(h, t.add, "plus", add, { tone: "coral" }),
+          iconButton(h, t.reset, "close", clear, { tone: "paper", disabled: m.count === 0 }),
         ),
         heading("fields"),
-        h.div.class(samples.fields).children(
-          field(h, {
-            label: labels.title,
-            placeholder: labels.titleHint,
-            value: m.title,
-            change: (title) => edit({ title }),
-          }),
-          field(h, {
-            label: t.fields.year,
-            placeholder: labels.yearHint,
-            digits: 4,
-            value: m.year,
-            change: (year) => edit({ year }),
+        h.div.class(samples.stack).children(
+          h.div.class(samples.fields).children(
+            field(h, {
+              label: t.title,
+              placeholder: t.titleHint,
+              value: m.title,
+              change: (title) => edit({ title }),
+            }),
+            field(h, {
+              label: t.year,
+              placeholder: t.yearHint,
+              value: m.year,
+              digits: 4,
+              change: (year) => edit({ year }),
+              error:
+                m.year.length > 0 && m.year.length < 4
+                  ? { id: "year-error", message: t.yearError }
+                  : undefined,
+            }),
+          ),
+          search(h, {
+            value: m.query,
+            placeholder: t.search,
+            clear: t.clear,
+            change: (query) => edit({ query }),
           }),
         ),
-        heading("selectionGroup"),
-        checkboxes("formats"),
+        heading("selection"),
+        checkboxes("selected"),
         h.fieldset(
-          h.legend(t.order),
-          ...[false, true].map((descending) =>
-            radioCard(
-              h,
-              "order",
-              descending ? t.desc : t.asc,
-              m.descending === descending,
-              edit({ descending }),
-            ),
+          h.legend(t.exclusive),
+          ...t.sizes.map((label, size) =>
+            radioCard(h, "size", label, m.size === size, edit({ size })),
           ),
         ),
         heading("switches"),
-        ...controls(["large", "compact"]),
-        heading("modal"),
-        sheet(h, {
-          key: "formats",
-          label: labels.samplePanel,
-          closeLabel: t.close,
-          triggerClass: samples.opener,
-          trigger: [labels.samplePanel],
-          open: m.modal,
-          show: edit({ modal: true, pendingFormats: m.formats }),
-          dismiss: edit({ modal: false }),
-          content: h.div(
-            checkboxes("pendingFormats"),
-            h.footer(
-              button(h, t.cancel, edit({ modal: false })),
-              button(h, t.apply, edit({ modal: false, formats: m.pendingFormats }), true),
-            ),
-          ),
+        toggle(h, t.large, m.large, (large) => edit({ large })),
+        heading("segments"),
+        segmentedControl(h, {
+          label: t.segments,
+          items: t.views.map((label, i) => ({ label, value: String(i) })),
+          value: m.period,
+          change: (period) => edit({ period }),
         }),
-        h.p.attr("role", "status").children(m.formats.join(" · ") || labels.noFormat),
-        heading("header"),
-        masthead(
-          h,
-          t.library,
-          t.works(works.length),
-          sheet(h, {
-            key: "profile",
-            label: t.profile,
-            closeLabel: t.close,
-            trigger: [icon(h, "profile")],
-            open: m.profile,
-            show: edit({ profile: true }),
-            dismiss: edit({ profile: false }),
-            content: h.div(...controls(["large", "compact"])),
-          }),
-          "h3",
-        ),
-        heading("actions"),
-        toolbar(
-          h,
-          t,
-          sheet(h, {
-            key: "preview",
-            label: t.filters,
-            closeLabel: t.close,
-            trigger: [icon(h, "filter"), t.filters],
-            open: m.open,
-            show: edit({ open: true, draft: m.selected }),
-            dismiss,
-            content: h.div(
-              h.fieldset(
-                h.legend(labels.selection),
-                choice(h, labels.example, m.draft, edit({ draft: !m.draft })),
-              ),
-              h.footer(
-                button(h, t.cancel, dismiss),
-                button(h, t.apply, edit({ open: false, selected: m.draft }), true),
-              ),
-            ),
-          }),
-        ),
+        heading("tabs"),
+        tabs(h, {
+          label: t.tabs,
+          value: m.tab,
+          change: (tab) => edit({ tab }),
+          items: t.sectionNames.map((label, i) => ({
+            label,
+            value: String(i),
+            content: h.p(t.sectionText[i] ?? ""),
+          })),
+        }),
         heading("badges"),
         h.div.class(samples.samples).children(
-          formatBadge(h, "DVD"),
-          formatBadge(h, "Blu-ray"),
-          formatBadge(h, "4K UHD"),
+          Badge(h, { label: t.new, variant: "solid", colorPalette: "coral", marker: "single" }),
+          Badge(h, { label: t.draft, variant: "outline", colorPalette: "ink", marker: "none" }),
           Badge(h, {
-            label: t.boxLabel,
-            variant: "outline",
-            colorPalette: "ink",
-            marker: "single",
-          }),
-          Badge(h, {
-            label: labels.unknown,
+            label: t.pending,
             variant: "dashed",
             colorPalette: "ink",
             marker: "question",
           }),
           Badge(h, {
-            label: labels.available,
+            label: t.available,
             variant: "subtle",
             colorPalette: "sage",
             marker: "check",
           }),
-          Badge(h, { label: t.stamp, variant: "stamp", colorPalette: "red", marker: "none" }),
+          Badge(h, { label: t.archived, variant: "stamp", colorPalette: "red", marker: "none" }),
         ),
-        heading("messages"),
-        h.div
-          .class(samples.stack)
-          .children(
-            notice(h, "success", labels.saved, labels.savedDetail),
-            notice(h, "pending", labels.pending, labels.pendingDetail),
-            notice(h, "error", labels.error, labels.errorDetail),
-          ),
-        heading("empty"),
-        m.empty
-          ? h.section
-              .class(layout.noResults)
-              .children(
-                icon(h, "empty"),
-                h.h3(t.empty),
-                h.p(t.tryAgain),
-                button(h, t.reset, edit({ empty: false })),
-              )
-          : button(h, labels.showEmpty, edit({ empty: true })),
-        heading("cards"),
-        ...controls(["missing", "long", "box"]),
-        h.div.class("shelves", layout.shelves).children(
-          card(h, {
-            ...sample,
-            title: m.long ? labels.sample : sample.title,
-            poster: m.missing ? undefined : sample.poster,
-            box: m.box ? t.boxLabel : undefined,
-          }),
-          card(h, {
-            ...sample,
-            title: "Knock",
-            year: 1951,
-            format: "DVD",
-            poster: undefined,
-          }),
-          card(h, {
-            ...sample,
-            title: "Jurassic Park",
-            year: 1993,
-            format: "DVD",
-            poster: works[3]?.poster,
-            box: t.boxLabel,
-            wrap: true,
-          }),
-        ),
-        heading("navigation"),
-        navigation(h, t, {
-          open: m.adding,
-          show: edit({ adding: true }),
-          dismiss: edit({ adding: false }),
-        }),
-        heading("foundation"),
-        h.div
-          .class(samples.swatches)
-          .children(
-            ...Object.entries(samples.swatch).map(([tone, style]) =>
-              h.span.class(style).children(tone),
+        heading("modal"),
+        h.div.class(samples.stack).children(
+          sheet(h, {
+            key: "selection",
+            label: t.open,
+            closeLabel: t.close,
+            triggerClass: samples.opener,
+            trigger: [t.open],
+            open: m.draft !== null,
+            show: edit({ draft: m.selected }),
+            dismiss,
+            content: h.div(
+              checkboxes("draft"),
+              h.footer(
+                button(h, t.cancel, dismiss),
+                button(h, t.apply, edit({ selected: m.draft ?? m.selected, draft: null }), {
+                  tone: "ink",
+                }),
+              ),
             ),
-          ),
+          }),
+          h.p
+            .attr("role", "status")
+            .children(
+              t.selected,
+              " · ",
+              t.options.filter((_, i) => m.selected.includes(i)).join(", ") || t.none,
+            ),
+        ),
       )
   }),
 })

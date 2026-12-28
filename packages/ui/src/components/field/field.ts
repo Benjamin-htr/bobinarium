@@ -7,6 +7,7 @@ type Field<M> = {
   readonly value: string
   readonly change: (value: string) => M
   readonly digits?: number
+  readonly error?: { readonly id: string; readonly message: string } | undefined
 }
 
 export function field<M>(h: Html.H<M>, options: Field<M>) {
@@ -19,14 +20,22 @@ export function field<M>(h: Html.H<M>, options: Field<M>) {
     options.digits === undefined
       ? input
       : input.attr("inputmode", "numeric").attr("maxlength", String(options.digits))
-  return h.label.class(styles.field).children(
-    h.b
-      .class(styles.caption)
-      .children(h.span.class(styles.punch).attr("aria-hidden", "true").children(), options.label),
-    control.on("input", ({ value }) =>
-      options.change(
-        options.digits === undefined ? value : value.replace(/\D/g, "").slice(0, options.digits),
+  const validated = options.error
+    ? control.attr("aria-invalid", "true").attr("aria-describedby", options.error.id)
+    : control
+  return h.div.class(styles.host).children(
+    h.label.class(styles.field).children(
+      h.b
+        .class(styles.caption)
+        .children(h.span.class(styles.punch).attr("aria-hidden", "true").children(), options.label),
+      validated.on("input", ({ value }) =>
+        options.change(
+          options.digits === undefined ? value : value.replace(/\D/g, "").slice(0, options.digits),
+        ),
       ),
     ),
+    options.error
+      ? h.p.class(styles.error).attr("id", options.error.id).children(options.error.message)
+      : undefined,
   )
 }

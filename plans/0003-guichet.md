@@ -17,7 +17,7 @@ The first frontend milestone exercises the official Doop design with 25 fictiona
 ## Delivery and verification
 
 1. Set package boundaries, original artwork, fonts and the shared preset. Check invalid tokens with TypeScript and valid styles in Vite output.
-2. Exercise controlled components and card states in the development catalogue.
+2. Exercise controlled primitives in the development catalogue and card states in the library.
 3. Assemble the grid and draft panels. Cover filtering, homonyms, sorting, cancellation and preference storage with focused tests.
 4. Follow the [frontend review](../docs/frontend.md). External covers depend on availability. Document outstanding manual checks before claiming accessibility conformance.
 
@@ -54,3 +54,5 @@ Changing the accent foreground and field focus color to paper in an isolated cop
 The workspace checks and build passed. Local mutation review highlighted missing assertions around alternative copies, search boundaries, initial state and stable sorting. The targeted rerun detected 14 additional mutations in the state and selection modules. Stryker still reports an incomplete comparison because 30 invalid substitutions break initialization before a test runs. Each reproduced in isolation with a passing baseline and restored source. Keep these separate from assertion failures.
 
 - [DEFERRED] When integrating real holdings, revisit the sort comparator with larger data sets, identity for works with matching titles and years, and storage failure reporting. Recheck the manual accessibility assumptions with a screen reader and a touch device.
+
+[DECIDED] Keep the catalogue limited to generic primitives from board 07. Review composed product controls in their actual screens to avoid maintaining a second library and duplicating its state in the catalogue.

@@ -4,39 +4,31 @@ export const catalogue = css.class({
   maxWidth: "52rem",
 
   _sectionHeading: { margin: "2rem 0 1rem", borderBottom: "1px dashed", paddingBottom: "8px" },
-  _descendant_shelves: { marginTop: "var(--gap)" },
-  _descendant_navigation: { position: "relative", marginTop: "var(--gutter)" },
+  paddingBottom: "5rem",
 })
-export const swatches = css.class({
+export const header = css.class({
   display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  paddingBlock: "1rem",
+  borderBottom: "2px dashed",
   flexWrap: "wrap",
-  marginBottom: "var(--gap)",
-  _span: { padding: "1em", fontFamily: "mono" },
 })
-export const swatch = {
-  text: css.class({ backgroundColor: "inverse", color: "onInverse" }),
-  accent: css.class({ backgroundColor: "accent", color: "onAccent" }),
-  canvas: css.class({ backgroundColor: "canvas", color: "text" }),
-  surface: css.class({ backgroundColor: "surface", color: "text" }),
-  emphasis: css.class({ backgroundColor: "emphasis", color: "surface" }),
-  success: css.class({
-    colorPalette: "sage",
-    backgroundColor: "colorPalette.contrast",
-    color: "colorPalette.solid",
-  }),
-}
+export const number = css.class({
+  font: "600 0.62em var(--mono)",
+  color: "emphasis",
+  marginRight: "10px",
+})
+export const counter = css.class({
+  font: "600 1.25em var(--mono)",
+  minWidth: "3em",
+  textAlign: "center",
+})
 export const samples = css.class({
   display: "flex",
   flexWrap: "wrap",
   gap: "gap",
   alignItems: "center",
-})
-
-export const ticket = css.class({
-  display: "flex",
-  justifyContent: "center",
-  padding: "16px 0",
-  backgroundColor: "inverse",
 })
 
 export const fields = css.class({

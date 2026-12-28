@@ -8,7 +8,7 @@ export function search<M>(
     readonly value: string
     readonly placeholder: string
     readonly clear: string
-    readonly scan: string
+    readonly scan?: string
     readonly change: (text: string) => M
   },
 ) {
@@ -27,10 +27,12 @@ export function search<M>(
           .attr("aria-label", options.clear)
           .on("click", options.change(""))
           .children(icon(h, "close"))
-      : h.button
-          .class(styles.action)
-          .disabled(true)
-          .attr("aria-label", options.scan)
-          .children(icon(h, "scan")),
+      : options.scan
+        ? h.button
+            .class(styles.action)
+            .disabled(true)
+            .attr("aria-label", options.scan)
+            .children(icon(h, "scan"))
+        : undefined,
   )
 }

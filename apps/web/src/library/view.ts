@@ -61,7 +61,9 @@ export const Library = library((h, m) => {
                 icon(h, "empty"),
                 h.h2(t.empty),
                 h.p(t.tryAgain),
-                m.query ? button(h, t.clear, Msg.Search({ query: "" }), true) : undefined,
+                m.query
+                  ? button(h, t.clear, Msg.Search({ query: "" }), { tone: "ink" })
+                  : undefined,
                 count(m.filters) ? button(h, t.reset, Msg.Reset()) : undefined,
               ),
       ),

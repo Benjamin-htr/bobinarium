@@ -19,7 +19,7 @@ Use short ticket perforations and a single header edge. Ticket buttons lose thei
 
 ## Manual review for agents
 
-Run `pnpm dev`. Compare the [component board](https://doop.design/i/a5kb2lv6Ye.png?scale=1) with `/guichet` and the [grid](https://doop.design/i/XK0j419U5N.png?scale=2) with `/`. The catalogue is development-only. Exercise the affected variants, including long titles, missing art, badges and disabled states. Catalogue adjustments must leave saved preferences unchanged.
+Run `pnpm dev`. Compare the [component board](https://doop.design/i/a5kb2lv6Ye.png?scale=1) with `/guichet` and the [grid](https://doop.design/i/XK0j419U5N.png?scale=2) with `/`. The development catalogue contains only reusable primitives and isolated examples. Keep it independent of library data and screens. Review badges, keyboard interactions and disabled states there. Check composed controls, long titles and missing art in the library. Catalogue adjustments must leave saved preferences unchanged.
 
 1. Compare three columns at 390 × 844. Check 360, 820 and 1440 px, text zoom, large text with compact covers and access to the last result above navigation.
 2. Focus the search field and check the full inset outline. Open Add, inspect the four preview options and dismiss with Escape. Check both namesakes by title, then narrow by year. Compare the [filter sheet](https://doop.design/i/0PWKjZ-ypc.png?scale=2). Selecting films in a box set should preview one work. Verify dismissal preserves applied criteria and applying updates the grid. Check search with paused filters and unknown sort values.

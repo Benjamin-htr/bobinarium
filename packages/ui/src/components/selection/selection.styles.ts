@@ -29,3 +29,15 @@ export const selected = css.class({
   boxShadow: "inset 0 3px var(--shadow)",
   paddingTop: "3px",
 })
+export const segments = css.class({ display: "flex", flexWrap: "wrap", gap: "tight" })
+export const segment = css.class({
+  paddingInline: "12px",
+  minHeight: "46px",
+  fontSize: "0.875em",
+  _focusVisible: { outlineOffset: "-5px", outlineColor: "currentColor" },
+})
+export const active = css.class({
+  backgroundColor: "inverse",
+  color: "onInverse",
+  mask: "radial-gradient(circle at left, transparent 4px, black 4.5px) left/51% 100% no-repeat, radial-gradient(circle at right, transparent 4px, black 4.5px) right/51% 100% no-repeat",
+})
