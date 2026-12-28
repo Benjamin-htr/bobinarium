@@ -1,4 +1,4 @@
-import { field, button, choice, icon, sheet, toggle } from "@bobinarium/ui"
+import { checkbox, field, button, choice, icon, sheet, toggle } from "@bobinarium/ui"
 import type { Html } from "effect/ui/html"
 import { works } from "./fixtures.ts"
 import { fr as t } from "./fr.ts"
@@ -22,20 +22,16 @@ export function filters(h: H, m: Model) {
       h.legend(t.categories[key]),
       ...options[key].map((label) => {
         const checked = values.includes(label)
-        return h.label(
-          h.input
-            .attr("type", "checkbox")
-            .checked(checked)
-            .on(
-              "change",
-              change({
-                value: {
-                  ...draft,
-                  [key]: checked ? values.filter((v) => v !== label) : [...values, label],
-                },
-              }),
-            ),
+        return checkbox(
+          h,
           label,
+          checked,
+          change({
+            value: {
+              ...draft,
+              [key]: checked ? values.filter((v) => v !== label) : [...values, label],
+            },
+          }),
         )
       }),
     )

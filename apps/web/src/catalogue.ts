@@ -3,6 +3,10 @@ import { UiSchema } from "effect/ui"
 import { BrowserHost, Html } from "effect/ui/html"
 import {
   Badge,
+  checkbox,
+  radioCard,
+  notice,
+  masthead,
   addButton,
   choice,
   field,
@@ -24,7 +28,31 @@ import { works } from "./library/fixtures.ts"
 import { labels } from "./catalogue.fr.ts"
 import * as samples from "./samples.ts"
 
+const sections = [
+  "input",
+  "addButton",
+  "buttons",
+  "fields",
+  "selectionGroup",
+  "switches",
+  "modal",
+  "header",
+  "actions",
+  "badges",
+  "messages",
+  "empty",
+  "cards",
+  "navigation",
+  "foundation",
+] as const
+const formats = ["DVD", "Blu-ray", "4K UHD"] as const
 const State = Schema.Struct({
+  profile: Schema.Boolean,
+  modal: Schema.Boolean,
+  empty: Schema.Boolean,
+  descending: Schema.Boolean,
+  formats: Schema.Array(Schema.String),
+  pendingFormats: Schema.Array(Schema.String),
   missing: Schema.Boolean,
   long: Schema.Boolean,
   box: Schema.Boolean,
@@ -43,6 +71,12 @@ const Message = UiSchema.TaggedEnum({ Change: { value: State } })
 const definition = Html.component({ name: "Catalogue", model: State, message: Message })
 const Catalogue = definition.make({
   init: () => ({
+    profile: false,
+    modal: false,
+    empty: true,
+    descending: false,
+    formats: ["DVD"],
+    pendingFormats: [],
     missing: false,
     long: false,
     box: false,
@@ -60,6 +94,21 @@ const Catalogue = definition.make({
   update: { Change: ($, { value }) => $.set(value) },
   view: definition.view((h, m) => {
     const edit = (patch: Partial<typeof m>) => Message.Change({ value: { ...m, ...patch } })
+    const heading = (key: (typeof sections)[number]) => h.h2.attr("id", key).children(labels[key])
+    const checkboxes = (key: "formats" | "pendingFormats") =>
+      h.fieldset(
+        h.legend(t.categories.fmt),
+        ...formats.map((label) => {
+          const list = m[key]
+          const checked = list.includes(label)
+          return checkbox(
+            h,
+            label,
+            checked,
+            edit({ [key]: checked ? list.filter((x) => x !== label) : [...list, label] }),
+          )
+        }),
+      )
     const dismiss = edit({ open: false })
     const controls = (keys: readonly ("large" | "compact" | "long" | "box" | "missing")[]) =>
       keys.map((key) => toggle(h, labels[key], m[key], (v) => edit({ [key]: v })))
@@ -78,9 +127,20 @@ const Catalogue = definition.make({
       .attr("data-density", m.compact ? "0" : "1")
       .children(
         logo(h),
-        h.h1(labels.name),
+        h.h1.class(samples.title).children(labels.name),
         h.a.attr("href", "/").children(labels.back),
-        h.h2(labels.input),
+        h.nav
+          .class(samples.index)
+          .attr("aria-label", labels.index)
+          .children(
+            ...sections.map((key) =>
+              h.a
+                .class(samples.link)
+                .attr("href", "#" + key)
+                .children(labels[key]),
+            ),
+          ),
+        heading("input"),
         search(h, {
           value: m.query,
           placeholder: t.search,
@@ -88,7 +148,7 @@ const Catalogue = definition.make({
           scan: t.scan,
           change: (query) => edit({ query }),
         }),
-        h.h2(labels.addButton),
+        heading("addButton"),
         h.div.class(samples.ticket).children(
           addButton(h, t, {
             key: "ticket-preview",
@@ -97,7 +157,7 @@ const Catalogue = definition.make({
             dismiss: edit({ ticket: false }),
           }),
         ),
-        h.h2(labels.buttons),
+        heading("buttons"),
         h.div
           .class(samples.samples)
           .children(
@@ -108,7 +168,7 @@ const Catalogue = definition.make({
           h.legend(labels.selection),
           choice(h, labels.example, m.selected, edit({ selected: !m.selected })),
         ),
-        h.h2(labels.fields),
+        heading("fields"),
         h.div.class(samples.fields).children(
           field(h, {
             label: labels.title,
@@ -124,22 +184,65 @@ const Catalogue = definition.make({
             change: (year) => edit({ year }),
           }),
         ),
-        h.h2(labels.foundation),
-        h.div
-          .class(samples.swatches)
-          .children(
-            ...Object.entries(samples.swatch).map(([tone, style]) =>
-              h.span.class(style).children(tone),
+        heading("selectionGroup"),
+        checkboxes("formats"),
+        h.fieldset(
+          h.legend(t.order),
+          ...[false, true].map((descending) =>
+            radioCard(
+              h,
+              "order",
+              descending ? t.desc : t.asc,
+              m.descending === descending,
+              edit({ descending }),
             ),
           ),
+        ),
+        heading("switches"),
         ...controls(["large", "compact"]),
-        h.h2(labels.actions),
+        heading("modal"),
+        sheet(h, {
+          key: "formats",
+          label: labels.samplePanel,
+          closeLabel: t.close,
+          triggerClass: samples.opener,
+          trigger: [labels.samplePanel],
+          open: m.modal,
+          show: edit({ modal: true, pendingFormats: m.formats }),
+          dismiss: edit({ modal: false }),
+          content: h.div(
+            checkboxes("pendingFormats"),
+            h.footer(
+              button(h, t.cancel, edit({ modal: false })),
+              button(h, t.apply, edit({ modal: false, formats: m.pendingFormats }), true),
+            ),
+          ),
+        }),
+        h.p.attr("role", "status").children(m.formats.join(" · ") || labels.noFormat),
+        heading("header"),
+        masthead(
+          h,
+          t.library,
+          t.works(works.length),
+          sheet(h, {
+            key: "profile",
+            label: t.profile,
+            closeLabel: t.close,
+            trigger: [icon(h, "profile")],
+            open: m.profile,
+            show: edit({ profile: true }),
+            dismiss: edit({ profile: false }),
+            content: h.div(...controls(["large", "compact"])),
+          }),
+          "h3",
+        ),
+        heading("actions"),
         toolbar(
           h,
           t,
           sheet(h, {
             key: "preview",
-            label: labels.samplePanel,
+            label: t.filters,
             closeLabel: t.close,
             trigger: [icon(h, "filter"), t.filters],
             open: m.open,
@@ -157,7 +260,7 @@ const Catalogue = definition.make({
             ),
           }),
         ),
-        h.h2(labels.badges),
+        heading("badges"),
         h.div.class(samples.samples).children(
           formatBadge(h, "DVD"),
           formatBadge(h, "Blu-ray"),
@@ -168,9 +271,40 @@ const Catalogue = definition.make({
             colorPalette: "ink",
             marker: "single",
           }),
+          Badge(h, {
+            label: labels.unknown,
+            variant: "dashed",
+            colorPalette: "ink",
+            marker: "question",
+          }),
+          Badge(h, {
+            label: labels.available,
+            variant: "subtle",
+            colorPalette: "sage",
+            marker: "check",
+          }),
           Badge(h, { label: t.stamp, variant: "stamp", colorPalette: "red", marker: "none" }),
         ),
-        h.h2(labels.cards),
+        heading("messages"),
+        h.div
+          .class(samples.stack)
+          .children(
+            notice(h, "success", labels.saved, labels.savedDetail),
+            notice(h, "pending", labels.pending, labels.pendingDetail),
+            notice(h, "error", labels.error, labels.errorDetail),
+          ),
+        heading("empty"),
+        m.empty
+          ? h.section
+              .class(layout.noResults)
+              .children(
+                icon(h, "empty"),
+                h.h3(t.empty),
+                h.p(t.tryAgain),
+                button(h, t.reset, edit({ empty: false })),
+              )
+          : button(h, labels.showEmpty, edit({ empty: true })),
+        heading("cards"),
         ...controls(["missing", "long", "box"]),
         h.div.class("shelves", layout.shelves).children(
           card(h, {
@@ -196,12 +330,20 @@ const Catalogue = definition.make({
             wrap: true,
           }),
         ),
-        h.h2(labels.navigation),
+        heading("navigation"),
         navigation(h, t, {
           open: m.adding,
           show: edit({ adding: true }),
           dismiss: edit({ adding: false }),
         }),
+        heading("foundation"),
+        h.div
+          .class(samples.swatches)
+          .children(
+            ...Object.entries(samples.swatch).map(([tone, style]) =>
+              h.span.class(style).children(tone),
+            ),
+          ),
       )
   }),
 })

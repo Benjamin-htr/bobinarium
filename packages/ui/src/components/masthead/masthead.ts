@@ -8,6 +8,7 @@ export function masthead<M>(
   title: string,
   total: string,
   preferences: View.Content<M>,
+  heading: "h1" | "h3" = "h1",
 ) {
   return h.header
     .class(styles.mast)
@@ -15,7 +16,7 @@ export function masthead<M>(
       h.div
         .class(styles.row, layout.container)
         .children(
-          h.h1.class(styles.title).children(title, icon(h, "down")),
+          h[heading].class(styles.title).children(title, icon(h, "down")),
           h.span.class(styles.total).attr("role", "status").children(total),
           preferences,
         ),
