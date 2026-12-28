@@ -3,6 +3,7 @@ export const root = css.class({
   display: "flex",
   alignItems: "center",
   position: "relative",
+  boxShadow: "0 3px var(--shadow)",
   _focusWithin: { boxShadow: "inset 0 0 0 2px var(--field-focus), 0 3px 0 var(--shadow)" },
   _after: {
     content: '""',

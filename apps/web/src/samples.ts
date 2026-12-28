@@ -37,3 +37,9 @@ export const ticket = css.class({
   padding: "16px 0",
   backgroundColor: "inverse",
 })
+
+export const fields = css.class({
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 10.5em), 1fr))",
+  gap: "gap",
+})

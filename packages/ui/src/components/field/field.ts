@@ -20,7 +20,9 @@ export function field<M>(h: Html.H<M>, options: Field<M>) {
       ? input
       : input.attr("inputmode", "numeric").attr("maxlength", String(options.digits))
   return h.label.class(styles.field).children(
-    h.span.class(styles.caption).children(options.label),
+    h.b
+      .class(styles.caption)
+      .children(h.span.class(styles.punch).attr("aria-hidden", "true").children(), options.label),
     control.on("input", ({ value }) =>
       options.change(
         options.digits === undefined ? value : value.replace(/\D/g, "").slice(0, options.digits),

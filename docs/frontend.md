@@ -4,7 +4,7 @@
 
 The official Doop canvas (`bEn9RStzHL`, page `3p_imw8ou0`) is the starting point for Guichet. Product feedback and agreed design decisions take priority. Use the Guichet design system page, keeping the backup separate. Check the current boards before each visual change. Review differences against [the foundations](https://doop.design/i/JE-Mgepdbb.png?scale=1) before changing typed values in `packages/design`. Never import canvas values automatically.
 
-Use short ticket perforations and a single header edge. Ticket buttons lose their shadow when pressed and move down 3 px unless reduced motion is enabled. Frame search on all four sides. Use the same tab label and frame for text and numeric fields, with the input mode suited to the value.
+Use short ticket perforations and a single header edge. Ticket buttons lose their shadow when pressed and move down 3 px unless reduced motion is enabled. Frame search on all four sides. Use the Doop outline variant for text and numeric fields. Place the paper tab across the top border, keep the twin coral rules and dotted baseline, and fill the punch mark on focus.
 
 - Keep platform-independent values in `@bobinarium/design/tokens`. The YumCSS preset emits scoped variables. `guichet.ts` loads local fonts.
 - Choose semantic foreground and surface pairs from `packages/design/src/semantic.ts`. Check new pairs in `semantic.test.ts`. Keep raw values in `values.ts` and import through `@bobinarium/design/tokens`. Web conditions, globals and the single CSS instance live in `packages/ui/src/styling`.

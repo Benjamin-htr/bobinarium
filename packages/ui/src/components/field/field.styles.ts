@@ -7,45 +7,69 @@ export const field = css.class({
   minWidth: "0",
   flex: "1 1 7rem",
   cursor: "text",
-  _focusWithin: { _span: { backgroundColor: "inverse", color: "onInverse" } },
+  position: "relative",
+  _focusWithin: { _span: { backgroundColor: "fieldFocus" } },
+  _after: {
+    content: '""',
+    position: "absolute",
+    inset: "auto 14px 7px 27px",
+    borderBottom: "1px dotted var(--shadow)",
+    pointerEvents: "none",
+  },
 })
 export const caption = css.class({
+  position: "relative",
+  isolation: "isolate",
   display: "inline-flex",
   alignItems: "center",
   gap: "small",
-  fontSize: "0.875em",
+  fontSize: "0.8125em",
+  lineHeight: 1.3,
   fontWeight: 750,
-  backgroundColor: "accent",
-  color: "onAccent",
-  minHeight: "26px",
-  padding: "3px 21px 3px 10px",
-  clipPath: "polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%)",
-  _before: {
+  backgroundColor: "inverse",
+  color: "fieldText",
+  minHeight: "20px",
+  marginInlineStart: "21px",
+  marginBottom: "-11px",
+  padding: "1px 15px 1px 7px",
+  clipPath: "polygon(0 0,calc(100% - 8px) 0,100% 100%,0 100%)",
+  _after: {
     content: '""',
-    width: "5px",
-    height: "5px",
-    borderRadius: "round",
-    backgroundColor: "surface",
-    border: "1px solid",
-    flex: "none",
+    position: "absolute",
+    inset: "1px 1.5px 1px 1px",
+    zIndex: -1,
+    backgroundColor: "canvas",
+    clipPath: "polygon(0 0,calc(100% - 7px) 0,100% 100%,0 100%)",
   },
 })
-export const input = css.class({
-  width: "100%",
-  paddingInline: "12px",
-  fontSize: "max(16px,1em)",
-  fontWeight: 400,
-  caretColor: "var(--field-caret)",
-  _focus: { outline: "none", boxShadow: "inset 0 0 0 2px var(--field-focus), 0 3px var(--shadow)" },
-  _placeholder: { color: "fieldText", opacity: 0.72 },
+export const punch = css.class({
+  width: "5px",
+  height: "5px",
+  borderRadius: "round",
+  border: "1px solid",
+  flex: "none",
 })
-
 export const frame = css.class({
   minHeight: "50px",
   border: "1px solid",
   backgroundColor: "fieldSurface",
   color: "fieldText",
-  boxShadow: "0 3px var(--shadow)",
   _hover: { backgroundColor: "fieldHover" },
   motion: { transition: "box-shadow 150ms ease-out, background-color 150ms ease-out" },
+})
+
+export const input = css.class({
+  width: "100%",
+  padding: "3px 15px 0 27px",
+  fontSize: "max(16px,1em)",
+  fontWeight: 500,
+  caretColor: "var(--field-caret)",
+  backgroundImage:
+    "linear-gradient(90deg, transparent 11px, var(--accent) 11px 12px, transparent 12px 15px, var(--accent) 15px 16px, transparent 16px)",
+  boxShadow: "0 2px var(--shadow)",
+  _focus: {
+    outline: "none",
+    boxShadow: "inset 0 0 0 1.5px var(--field-focus), 0 2px var(--shadow)",
+  },
+  _placeholder: { color: "fieldText", opacity: 0.7, fontWeight: 400 },
 })

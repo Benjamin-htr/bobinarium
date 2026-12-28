@@ -109,7 +109,7 @@ const Catalogue = definition.make({
           choice(h, labels.example, m.selected, edit({ selected: !m.selected })),
         ),
         h.h2(labels.fields),
-        h.div.class(samples.samples).children(
+        h.div.class(samples.fields).children(
           field(h, {
             label: labels.title,
             placeholder: labels.titleHint,
