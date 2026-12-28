@@ -6,6 +6,7 @@ const { body, mono, book, radius, gutter, gap, small } = guichet
 const tokens = define.tokens({
   colors: {
     ...colors,
+    fieldHover: "color-mix(in srgb, var(--field-surface) 95%, var(--accent))",
     "ink.solid": badges.ink.solid,
     "ink.contrast": badges.ink.contrast,
     "coral.solid": badges.coral.solid,
@@ -26,6 +27,7 @@ const tokens = define.tokens({
     gutter,
     gap,
     small,
+    ticket: "7px",
     tight: "4px",
     detail: "5px",
     medium: "8px",

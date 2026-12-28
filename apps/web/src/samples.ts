@@ -30,3 +30,10 @@ export const samples = css.class({
   gap: "gap",
   alignItems: "center",
 })
+
+export const ticket = css.class({
+  display: "flex",
+  justifyContent: "center",
+  padding: "16px 0",
+  backgroundColor: "inverse",
+})

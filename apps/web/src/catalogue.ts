@@ -3,6 +3,9 @@ import { UiSchema } from "effect/ui"
 import { BrowserHost, Html } from "effect/ui/html"
 import {
   Badge,
+  addButton,
+  choice,
+  layout,
   logo,
   navigation,
   toolbar,
@@ -19,7 +22,6 @@ import { works } from "./library/fixtures.ts"
 
 import { labels } from "./catalogue.fr.ts"
 import * as samples from "./samples.ts"
-import { layout } from "@bobinarium/ui"
 
 const State = Schema.Struct({
   missing: Schema.Boolean,
@@ -28,6 +30,9 @@ const State = Schema.Struct({
   large: Schema.Boolean,
   compact: Schema.Boolean,
   adding: Schema.Boolean,
+  ticket: Schema.Boolean,
+  draft: Schema.Boolean,
+  selected: Schema.Boolean,
   open: Schema.Boolean,
   query: Schema.String,
 })
@@ -41,6 +46,9 @@ const Catalogue = definition.make({
     large: false,
     compact: false,
     adding: false,
+    ticket: false,
+    draft: false,
+    selected: false,
     open: false,
     query: "",
   }),
@@ -67,6 +75,34 @@ const Catalogue = definition.make({
         logo(h),
         h.h1(labels.name),
         h.a.attr("href", "/").children(labels.back),
+        h.h2(labels.input),
+        search(h, {
+          value: m.query,
+          placeholder: t.search,
+          clear: t.clear,
+          scan: t.scan,
+          change: (query) => edit({ query }),
+        }),
+        h.h2(labels.addButton),
+        h.div.class(samples.ticket).children(
+          addButton(h, t, {
+            key: "ticket-preview",
+            open: m.ticket,
+            show: edit({ ticket: true }),
+            dismiss: edit({ ticket: false }),
+          }),
+        ),
+        h.h2(labels.buttons),
+        h.div
+          .class(samples.samples)
+          .children(
+            button(h, t.cancel, edit({ selected: false })),
+            button(h, t.apply, edit({ selected: true }), true),
+          ),
+        h.fieldset(
+          h.legend(labels.selection),
+          choice(h, labels.example, m.selected, edit({ selected: !m.selected })),
+        ),
         h.h2(labels.foundation),
         h.div
           .class(samples.swatches)
@@ -76,14 +112,6 @@ const Catalogue = definition.make({
             ),
           ),
         ...controls(["large", "compact"]),
-        h.h2(labels.input),
-        search(h, {
-          value: m.query,
-          placeholder: t.search,
-          clear: t.clear,
-          scan: t.scan,
-          change: (query) => edit({ query }),
-        }),
         h.h2(labels.actions),
         toolbar(
           h,
@@ -94,14 +122,19 @@ const Catalogue = definition.make({
             closeLabel: t.close,
             trigger: [icon(h, "filter"), t.filters],
             open: m.open,
-            show: edit({ open: true }),
+            show: edit({ open: true, draft: m.selected }),
             dismiss,
             content: h.div(
-              h.p(labels.samplePanel),
-              h.footer(button(h, t.cancel, dismiss), button(h, t.apply, dismiss, true)),
+              h.fieldset(
+                h.legend(labels.selection),
+                choice(h, labels.example, m.draft, edit({ draft: !m.draft })),
+              ),
+              h.footer(
+                button(h, t.cancel, dismiss),
+                button(h, t.apply, edit({ open: false, selected: m.draft }), true),
+              ),
             ),
           }),
-          h.button.disabled(true).children(t.add),
         ),
         h.h2(labels.badges),
         h.div.class(samples.samples).children(
