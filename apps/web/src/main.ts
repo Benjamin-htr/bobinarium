@@ -7,7 +7,7 @@ if (location.pathname === "/status") {
 } else {
   await import("./guichet.ts")
   if (import.meta.env.DEV && location.pathname === "/guichet") {
-    await import("./catalogue.ts")
+    await import("./mount-catalogue.ts")
   } else {
     await import("./library/screen.ts")
   }

@@ -13,6 +13,11 @@ export { card, type Card } from "./components/media-card/media-card.ts"
 export { search } from "./components/search-field/search-field.ts"
 export { Badge, formatBadge } from "./components/badge/badge.ts"
 export { addButton } from "./components/add-button/add-button.ts"
-export { checkbox, radioCard, segmentedControl } from "./components/selection/selection.ts"
-export { notice } from "./components/notice/notice.ts"
+export {
+  checkbox,
+  optionItem,
+  radioCard,
+  segmentedControl,
+} from "./components/selection/selection.ts"
+export { notice, inlineNotice } from "./components/notice/notice.ts"
 export { tabs } from "./components/tabs/tabs.ts"

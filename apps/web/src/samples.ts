@@ -20,10 +20,13 @@ export const number = css.class({
   marginRight: "10px",
 })
 export const counter = css.class({
-  font: "600 1.25em var(--mono)",
+  display: "block",
+  marginTop: "1rem",
+  font: "600 0.875em var(--mono)",
   minWidth: "3em",
   textAlign: "center",
 })
+export const caption = css.class({ margin: "1.25rem 0 0.75rem", font: "700 1em var(--body)" })
 export const samples = css.class({
   display: "flex",
   flexWrap: "wrap",
@@ -33,7 +36,7 @@ export const samples = css.class({
 
 export const fields = css.class({
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 10.5em), 1fr))",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 13em), 1fr))",
   gap: "gap",
 })
 export const index = css.class({

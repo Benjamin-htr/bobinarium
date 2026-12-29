@@ -22,8 +22,9 @@ const tokens = define.tokens({
   },
 
   fonts: { body, mono, book, status: "Helvetica Neue, Arial, sans-serif" },
-  radii: { radius, ticket: "16px", control: "6px", round: "50%" },
+  radii: { radius, frame: "10px 2px", ticket: "16px", control: "6px", round: "50%" },
   spacing: {
+    none: "0",
     gutter,
     gap,
     small,

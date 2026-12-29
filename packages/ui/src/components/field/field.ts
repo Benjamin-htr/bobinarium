@@ -1,7 +1,10 @@
+import { classes, type Xcss } from "../../styling/css.ts"
 import type { Html } from "effect/ui/html"
 import * as styles from "./field.styles.ts"
 
 type Field<M> = {
+  readonly variant?: keyof typeof styles.variants
+  readonly xcss?: Xcss
   readonly label: string
   readonly placeholder: string
   readonly value: string
@@ -11,9 +14,18 @@ type Field<M> = {
 }
 
 export function field<M>(h: Html.H<M>, options: Field<M>) {
+  const variant = styles.variants[options.variant ?? "outline"]
   const input = h.input
     .attr("type", "text")
-    .class(styles.frame, styles.input)
+    .class(
+      classes(
+        styles.frame,
+        styles.input,
+        variant.input,
+        !!options.error && styles.invalid,
+        options.xcss,
+      ),
+    )
     .attr("placeholder", options.placeholder)
     .value(options.value)
   const control =
@@ -26,8 +38,13 @@ export function field<M>(h: Html.H<M>, options: Field<M>) {
   return h.div.class(styles.host).children(
     h.label.class(styles.field).children(
       h.b
-        .class(styles.caption)
-        .children(h.span.class(styles.punch).attr("aria-hidden", "true").children(), options.label),
+        .class(classes(variant.caption, !!options.error && styles.invalidCaption))
+        .children(
+          options.variant === "inset"
+            ? undefined
+            : h.span.class(styles.punch).attr("aria-hidden", "true").children(),
+          options.label,
+        ),
       validated.on("input", ({ value }) =>
         options.change(
           options.digits === undefined ? value : value.replace(/\D/g, "").slice(0, options.digits),

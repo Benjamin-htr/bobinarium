@@ -1,6 +1,8 @@
+import { classes, type Xcss } from "../../styling/css.ts"
 import type { Html } from "effect/ui/html"
 import * as styles from "./badge.styles.ts"
 interface BadgeStyle {
+  readonly xcss?: Xcss
   readonly label: string
   readonly colorPalette: keyof typeof styles.palettes
   readonly marker: keyof typeof styles.markers
@@ -9,10 +11,13 @@ interface BadgeStyle {
 export function Badge<M>(h: Html.H<M>, style: BadgeStyle) {
   return h.span
     .class(
-      styles.root,
-      styles.palettes[style.colorPalette],
-      styles.variants[style.variant],
-      styles.markers[style.marker],
+      classes(
+        styles.root,
+        styles.palettes[style.colorPalette],
+        styles.variants[style.variant],
+        styles.markers[style.marker],
+        style.xcss,
+      ),
     )
     .children(style.label)
 }

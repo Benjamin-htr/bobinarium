@@ -1,5 +1,5 @@
 import { css } from "../../styling/css.ts"
-export const list = css.class({
+export const list = css({
   display: "flex",
   gap: "tight",
   overflowX: "auto",
@@ -7,7 +7,7 @@ export const list = css.class({
   position: "relative",
   marginBottom: "-1px",
 })
-export const tab = css.class({
+export const tab = css({
   position: "relative",
   isolation: "isolate",
   flex: "1 0 auto",
@@ -28,10 +28,27 @@ export const tab = css.class({
   },
   _focusVisible: { outlineOffset: "-5px", outlineColor: "currentColor" },
 })
-export const active = css.class({ minHeight: "52px", fontWeight: 800 })
-export const idle = css.class({
+export const active = css({ minHeight: "52px", fontWeight: 800 })
+export const idle = css({
   fontWeight: 650,
   borderBottom: "1px solid",
   _before: { backgroundColor: "fieldHover" },
 })
 export const panel = css.class({ padding: "16px", backgroundColor: "surface", border: "1px solid" })
+export const rail = css({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 40%) minmax(0, 1fr)",
+  overflowWrap: "anywhere",
+})
+export const vertical = css({
+  flexDirection: "column",
+  alignItems: "stretch",
+  marginRight: "-1px",
+  marginBottom: "0",
+})
+export const side = css({
+  whiteSpace: "normal",
+  paddingInline: "6px",
+  borderBottom: "1px solid",
+  minHeight: "46px",
+})

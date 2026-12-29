@@ -1,8 +1,11 @@
-import { Effect, Layer, Schema } from "effect"
-import { UiSchema } from "effect/ui"
-import { BrowserHost, Html } from "effect/ui/html"
+import { Schema } from "effect"
+import { UiSchema, type View } from "effect/ui"
+import { Html } from "effect/ui/html"
 import {
   Badge,
+  notice,
+  inlineNotice,
+  optionItem,
   checkbox,
   radioCard,
   field,
@@ -21,40 +24,60 @@ import * as samples from "./samples.ts"
 
 const sections = [
   "buttons",
+  "groups",
   "icons",
   "fields",
+  "searches",
   "selection",
   "switches",
   "segments",
   "tabs",
   "badges",
+  "messages",
   "modal",
 ] as const
 const State = Schema.Struct({
   count: Schema.Finite,
-  saved: Schema.Finite,
-  query: Schema.String,
-  title: Schema.String,
-  year: Schema.String,
+  action: Schema.String,
+  fields: Schema.Record(Schema.String, Schema.String),
+  expanded: Schema.Boolean,
+  confirmed: Schema.Boolean,
+  iconMode: Schema.String,
+  enabled: Schema.Boolean,
+  verticalTab: Schema.String,
+  verticalPeriod: Schema.String,
   selected: Schema.Array(Schema.Finite),
   draft: Schema.NullOr(Schema.Array(Schema.Finite)),
   size: Schema.Finite,
+  option: Schema.Finite,
   large: Schema.Boolean,
   period: Schema.String,
   tab: Schema.String,
 })
 const Message = UiSchema.TaggedEnum({ Change: { value: State } })
 const definition = Html.component({ name: "Catalogue", model: State, message: Message })
-const Catalogue = definition.make({
+export const Catalogue = definition.make({
   init: () => ({
-    count: 1,
-    saved: 1,
-    query: "",
-    title: "",
-    year: "",
+    count: 0,
+    action: "",
+    fields: {
+      "outline-filled": "Les Compères",
+      "inset-filled": "Les Compères",
+      "outline-invalid": "198",
+      "inset-invalid": "198",
+      "inline-filled": "Knock",
+      "outline-search-filled": "Knock",
+    },
+    expanded: false,
+    confirmed: false,
+    iconMode: "0",
+    enabled: true,
+    verticalTab: "0",
+    verticalPeriod: "0",
     selected: [0],
     draft: null,
     size: 1,
+    option: 0,
     large: false,
     period: "0",
     tab: "0",
@@ -85,8 +108,40 @@ const Catalogue = definition.make({
         }),
       )
     const dismiss = edit({ draft: null })
-    const clear = edit({ count: 0 })
-    const add = edit({ count: m.count + 1 })
+    const activated = (action: string) => edit({ action, count: m.count + 1 })
+    const caption = (label: string) => h.h3.class(samples.caption).children(label)
+    const row = (...children: readonly View.Content<ReturnType<typeof edit>>[]) =>
+      h.div.class(samples.samples).children(...children)
+    const grid = (...children: readonly View.Content<ReturnType<typeof edit>>[]) =>
+      h.div.class(samples.fields).children(...children)
+    const stack = (...children: readonly View.Content<ReturnType<typeof edit>>[]) =>
+      h.div.class(samples.stack).children(...children)
+    const binding = (key: string) => ({
+      value: m.fields[key] ?? "",
+      change: (value: string) => edit({ fields: { ...m.fields, [key]: value } }),
+    })
+    const input = (key: string, variant: "outline" | "inset", label: string, numeric = false) => {
+      const state = binding(key)
+      return field(h, {
+        ...state,
+        label,
+        variant,
+        placeholder: numeric ? t.yearHint : t.titleHint,
+        ...(numeric ? { digits: 4 } : {}),
+        error:
+          numeric && state.value.length > 0 && state.value.length < 4
+            ? { id: key + "-error", message: t.yearError }
+            : undefined,
+      })
+    }
+    const result = () =>
+      h.output
+        .class(samples.counter)
+        .children(t.actions, " · ", m.action || "—", " (", String(m.count), ")")
+    const tones = ["ink", "coral", "paper", "danger"] as const
+    const orientations = ["horizontal", "vertical"] as const
+    const glyphs = ["plus", "check", "search", "scan", "arrow", "pen", "photo"] as const
+    const groupTones = ["ink", "coral"] as const
     return h.main
       .class(samples.catalogue, layout.container)
       .attr("data-size", m.large ? "2" : "0")
@@ -109,64 +164,99 @@ const Catalogue = definition.make({
             ),
           ),
         heading("buttons"),
-        h.div
-          .class(samples.stack)
-          .children(
-            h.output
-              .attr("aria-live", "polite")
-              .children(t.counter, " · ", String(m.count), " / ", t.saved, " · ", String(m.saved)),
-            buttonGroup(
-              h,
-              t.buttons,
-              button(h, t.cancel, edit({ count: m.saved })),
-              button(h, t.apply, edit({ saved: m.count }), { tone: "ink" }),
-            ),
-            buttonGroup(
-              h,
-              t.buttons,
-              button(h, t.add, add, { tone: "coral", compact: true }),
-              button(h, t.remove, clear, { tone: "danger", compact: true }),
-              button(h, t.disabled, clear, { tone: "ink", disabled: true, compact: true }),
-            ),
+        h.p(t.test),
+        caption(t.styles),
+        grid(
+          ...(["simple", "lines", "punched", "framed"] as const).map((variant) =>
+            button(h, t.shapes[variant], activated(t.shapes[variant]), { tone: "ink", variant }),
           ),
-        heading("icons"),
-        buttonGroup(
-          h,
-          t.icons,
-          iconButton(h, t.remove, "minus", edit({ count: m.count - 1 }), {
-            disabled: m.count <= 0,
-          }),
-          h.output.class(samples.counter).attr("aria-label", t.counter).children(String(m.count)),
-          iconButton(h, t.add, "plus", add, { tone: "coral" }),
-          iconButton(h, t.reset, "close", clear, { tone: "paper", disabled: m.count === 0 }),
         ),
-        heading("fields"),
-        h.div.class(samples.stack).children(
-          h.div.class(samples.fields).children(
-            field(h, {
-              label: t.title,
-              placeholder: t.titleHint,
-              value: m.title,
-              change: (title) => edit({ title }),
-            }),
-            field(h, {
-              label: t.year,
-              placeholder: t.yearHint,
-              value: m.year,
-              digits: 4,
-              change: (year) => edit({ year }),
-              error:
-                m.year.length > 0 && m.year.length < 4
-                  ? { id: "year-error", message: t.yearError }
-                  : undefined,
-            }),
+        caption(t.colors),
+        grid(...tones.map((tone) => button(h, t.tones[tone], activated(t.tones[tone]), { tone }))),
+        caption(t.standard + " / " + t.compact),
+        grid(
+          button(h, t.standard, activated(t.standard), { tone: "ink" }),
+          button(h, t.compact, activated(t.compact), { tone: "ink", size: "compact" }),
+          button(h, t.disabled, activated(t.disabled), { disabled: true, tone: "ink" }),
+        ),
+        caption(t.withIcon),
+        grid(
+          ...glyphs.map((icon) =>
+            button(h, t.iconNames[icon], activated(t.iconNames[icon]), { tone: "coral", icon }),
           ),
-          search(h, {
-            value: m.query,
-            placeholder: t.search,
-            clear: t.clear,
-            change: (query) => edit({ query }),
-          }),
+        ),
+        result(),
+        heading("groups"),
+        ...(["joined", "separate", "dashed"] as const).map((variant) =>
+          h.div(
+            caption(t.groupNames[variant]),
+            grid(
+              ...groupTones.map((tone) =>
+                buttonGroup(
+                  h,
+                  { label: t.groupNames[variant] + " · " + t.tones[tone], variant },
+                  button(h, t.cancel, activated(t.cancel), { tone }),
+                  button(h, t.apply, activated(t.apply), { tone }),
+                ),
+              ),
+            ),
+          ),
+        ),
+        result(),
+        heading("icons"),
+        ...tones.map((tone) =>
+          h.div(
+            caption(t.tones[tone]),
+            row(
+              ...glyphs.map((icon) =>
+                iconButton(h, t.iconNames[icon], icon, activated(t.iconNames[icon]), { tone }),
+              ),
+              iconButton(h, t.disabled, "close", activated(t.disabled), { disabled: true, tone }),
+            ),
+          ),
+        ),
+        caption(t.groups),
+        row(
+          ...groupTones.map((tone) =>
+            buttonGroup(
+              h,
+              { label: t.icons + " · " + t.tones[tone], variant: "joined" },
+              ...(["pen", "photo", "check"] as const).map((icon) =>
+                iconButton(h, t.iconNames[icon], icon, activated(t.iconNames[icon]), { tone }),
+              ),
+            ),
+          ),
+        ),
+        result(),
+        heading("fields"),
+        h.p(t.focus),
+        ...(["outline", "inset"] as const).map((variant) =>
+          h.div(
+            caption(t[variant]),
+            grid(
+              input(variant + "-empty", variant, t.title),
+              input(variant + "-filled", variant, t.title),
+              input(variant + "-invalid", variant, t.year, true),
+            ),
+          ),
+        ),
+        caption(t.range),
+        row(input("from", "outline", t.from, true), input("to", "outline", t.to, true)),
+        heading("searches"),
+        ...(["outline", "inline"] as const).map((variant) =>
+          h.div(
+            caption(variant === "outline" ? t.bordered : t.inline),
+            grid(
+              ...["empty", "filled"].map((mode) =>
+                search(h, {
+                  variant,
+                  placeholder: t.search,
+                  clear: t.clear,
+                  ...binding((variant === "inline" ? "inline" : "outline-search") + "-" + mode),
+                }),
+              ),
+            ),
+          ),
         ),
         heading("selection"),
         checkboxes("selected"),
@@ -176,27 +266,57 @@ const Catalogue = definition.make({
             radioCard(h, "size", label, m.size === size, edit({ size })),
           ),
         ),
+        caption(t.optionItems),
+        ...t.options.map((label, i) => optionItem(h, label, m.option === i, edit({ option: i }))),
         heading("switches"),
         toggle(h, t.large, m.large, (large) => edit({ large })),
+        toggle(h, t.enabledLabel, m.enabled, (enabled) => edit({ enabled })),
         heading("segments"),
+        ...orientations.map((orientation) =>
+          h.div(
+            caption(t[orientation]),
+            segmentedControl(h, {
+              orientation,
+              label: t.segments + " · " + t[orientation],
+              items: t.views.map((label, i) => ({ label, value: String(i) })),
+              value: orientation === "horizontal" ? m.period : m.verticalPeriod,
+              change: (value) =>
+                edit(orientation === "horizontal" ? { period: value } : { verticalPeriod: value }),
+            }),
+          ),
+        ),
+        caption(t.withIcon),
         segmentedControl(h, {
-          label: t.segments,
-          items: t.views.map((label, i) => ({ label, value: String(i) })),
-          value: m.period,
-          change: (period) => edit({ period }),
+          label: t.withIcon,
+          value: m.iconMode,
+          items: (["grid", "list", "book"] as const).map((icon, i) => ({
+            label: t.modeLabels[i] ?? "",
+            value: String(i),
+            icon,
+          })),
+          change: (iconMode) => edit({ iconMode }),
         }),
         heading("tabs"),
-        tabs(h, {
-          label: t.tabs,
-          value: m.tab,
-          change: (tab) => edit({ tab }),
-          items: t.sectionNames.map((label, i) => ({
-            label,
-            value: String(i),
-            content: h.p(t.sectionText[i] ?? ""),
-          })),
-        }),
+        ...orientations.map((orientation) =>
+          h.div(
+            caption(t[orientation]),
+            tabs(h, {
+              key: orientation,
+              orientation,
+              label: t.tabs + " · " + t[orientation],
+              value: orientation === "horizontal" ? m.tab : m.verticalTab,
+              change: (value) =>
+                edit(orientation === "horizontal" ? { tab: value } : { verticalTab: value }),
+              items: t.sectionNames.map((label, i) => ({
+                label,
+                value: String(i),
+                content: h.p(t.sectionText[i] ?? ""),
+              })),
+            }),
+          ),
+        ),
         heading("badges"),
+        caption(t.styles),
         h.div.class(samples.samples).children(
           Badge(h, { label: t.new, variant: "solid", colorPalette: "coral", marker: "single" }),
           Badge(h, { label: t.draft, variant: "outline", colorPalette: "ink", marker: "none" }),
@@ -213,6 +333,46 @@ const Catalogue = definition.make({
             marker: "check",
           }),
           Badge(h, { label: t.archived, variant: "stamp", colorPalette: "red", marker: "none" }),
+        ),
+        caption(t.colors),
+        row(
+          ...(["ink", "coral", "charcoal", "red", "sage"] as const).map((colorPalette, i) =>
+            Badge(h, {
+              label: t.badgeTones[i] ?? "",
+              variant: "solid",
+              colorPalette,
+              marker: "none",
+            }),
+          ),
+        ),
+        caption(t.markers),
+        row(
+          ...(["none", "single", "double", "triple", "check", "question"] as const).map((marker) =>
+            Badge(h, { label: t.new, variant: "solid", colorPalette: "ink", marker }),
+          ),
+        ),
+        heading("messages"),
+        stack(
+          notice(h, "success", t.success, t.successText),
+          notice(h, "pending", t.waiting, t.waitingText),
+          notice(h, "error", t.error, t.errorText),
+        ),
+        caption(t.notice),
+        stack(
+          inlineNotice(h, {
+            variant: "info",
+            title: t.info,
+            detail: m.expanded ? t.waitingText : "",
+            action: m.expanded ? t.less : t.more,
+            onClick: edit({ expanded: !m.expanded }),
+          }),
+          inlineNotice(h, {
+            variant: "success",
+            title: t.success,
+            detail: m.confirmed ? t.successText : "",
+            action: m.confirmed ? t.less : t.more,
+            onClick: edit({ confirmed: !m.confirmed }),
+          }),
         ),
         heading("modal"),
         h.div.class(samples.stack).children(
@@ -246,4 +406,3 @@ const Catalogue = definition.make({
       )
   }),
 })
-BrowserHost.mount(Catalogue, {}, document.body).pipe(Layer.launch, Effect.runFork)

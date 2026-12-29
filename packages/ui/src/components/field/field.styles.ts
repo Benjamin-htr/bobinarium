@@ -17,7 +17,7 @@ export const field = css.class({
     pointerEvents: "none",
   },
 })
-export const caption = css.class({
+const caption = css({
   position: "relative",
   isolation: "isolate",
   display: "inline-flex",
@@ -49,7 +49,7 @@ export const punch = css.class({
   border: "1px solid",
   flex: "none",
 })
-export const frame = css.class({
+export const frame = css({
   minHeight: "50px",
   border: "1px solid",
   backgroundColor: "fieldSurface",
@@ -58,7 +58,7 @@ export const frame = css.class({
   motion: { transition: "box-shadow 150ms ease-out, background-color 150ms ease-out" },
 })
 
-export const input = css.class({
+export const input = css({
   width: "100%",
   padding: "3px 15px 0 27px",
   fontSize: "max(16px,1em)",
@@ -81,3 +81,20 @@ export const error = css.class({
   fontWeight: 650,
   paddingTop: "8px",
 })
+export const variants = {
+  outline: { caption, input: undefined },
+  inset: {
+    caption: css({
+      position: "absolute",
+      top: "4px",
+      left: "27px",
+      fontSize: "0.75em",
+      fontWeight: 750,
+      letterSpacing: "0.35px",
+      pointerEvents: "none",
+    }),
+    input: css({ padding: "19px 15px 0 27px", minHeight: "max(56px,3.5em)" }),
+  },
+}
+export const invalid = css({ borderColor: "var(--emphasis)" })
+export const invalidCaption = css({ color: "emphasis" })

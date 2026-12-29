@@ -1,5 +1,5 @@
 import { css } from "../../styling/css.ts"
-export const root = css.class({
+export const root = css({
   display: "flex",
   alignItems: "center",
   position: "relative",
@@ -18,7 +18,7 @@ export const leading = css.class({
   "--icon-width": "20px",
   "--icon-height": "20px",
 })
-export const input = css.class({
+export const input = css({
   alignSelf: "stretch",
   flex: 1,
   background: "none",
@@ -40,3 +40,13 @@ export const action = css.class({
   margin: "2px 2px 2px 0",
   minHeight: "44px",
 })
+export const variants = {
+  outline: undefined,
+  inline: css({
+    boxShadow: "none",
+    border: "1px solid var(--shadow)",
+    _after: { display: "none" },
+  }),
+}
+export const inlineInput = css({ borderLeft: "0", paddingInline: "0 6px" })
+export const full = css({ _after: { inset: "auto 12px 6px 59px" } })

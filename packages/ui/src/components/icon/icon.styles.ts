@@ -1,5 +1,9 @@
 import { css } from "../../styling/css.ts"
 export const glyphs = {
+  check: css.class({ "--art": 'url("/art/check.svg")' }),
+  arrow: css.class({ "--art": 'url("/art/arrow.svg")' }),
+  pen: css.class({ "--art": 'url("/art/pen.svg")' }),
+  photo: css.class({ "--art": 'url("/art/photo.svg")' }),
   plus: css.class({ "--art": 'url("/art/plus.svg")' }),
   minus: css.class({ "--art": 'url("/art/minus.svg")' }),
   grid: css.class({ "--art": 'url("/art/grid.svg")' }),
