@@ -1,0 +1,303 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-29 11:23+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr\n"
+
+#: src/library/view.ts:29
+msgid "{total, plural, =0 {# works} one {# work} other {# works}}"
+msgstr "{total, plural, =0 {# œuvres} one {# œuvre} other {# œuvres}}"
+
+#: src/library/panels.ts:107
+msgid "{total, plural, =0 {View # results} one {View # result} other {View # results}}"
+msgstr "{total, plural, =0 {Voir # résultats} one {Voir # résultat} other {Voir # résultats}}"
+
+#: src/library/view.ts:97
+msgid "Add"
+msgstr "Ajouter"
+
+#: src/library/panels.ts:25
+msgid "Adventure"
+msgstr "Aventure"
+
+#: src/library/view.ts:44
+msgid "Album"
+msgstr "Recueil"
+
+#: src/library/panels.ts:24
+msgid "Animation"
+msgstr "Animation"
+
+#: src/library/panels.ts:168
+#: src/library/panels.ts:217
+msgid "Apply"
+msgstr "Appliquer"
+
+#: src/library/panels.ts:160
+msgid "Ascending"
+msgstr "Croissant"
+
+#: src/library/panels.ts:206
+msgid "Automatic"
+msgstr "Automatique"
+
+#: src/library/view.ts:100
+msgid "Barcode"
+msgstr "Code-barres"
+
+#: src/library/view.ts:74
+msgid "Box set"
+msgstr "Coffret"
+
+#: src/library/panels.ts:92
+msgid "Box sets only"
+msgstr "En coffret uniquement"
+
+#: src/library/panels.ts:167
+#: src/library/panels.ts:216
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/library/view.ts:102
+msgid "Catalogue"
+msgstr "Catalogue"
+
+#: src/library/view.ts:38
+#: src/library/view.ts:86
+msgid "Clear search"
+msgstr "Effacer la recherche"
+
+#: src/library/panels.ts:82
+#: src/library/panels.ts:136
+#: src/library/panels.ts:190
+#: src/library/view.ts:98
+msgid "Close"
+msgstr "Fermer"
+
+#: src/library/panels.ts:26
+msgid "Comedy"
+msgstr "Comédie"
+
+#: src/library/panels.ts:199
+msgid "Compact"
+msgstr "Compacte"
+
+#: src/library/view.ts:101
+msgid "Cover"
+msgstr "Jaquette"
+
+#: src/library/panels.ts:29
+msgid "Crime"
+msgstr "Policier"
+
+#: src/library/panels.ts:126
+msgid "Date added"
+msgstr "Date d’ajout"
+
+#: src/library/panels.ts:160
+msgid "Descending"
+msgstr "Décroissant"
+
+#: src/library/panels.ts:193
+msgid "Display preferences"
+msgstr "Préférences d’affichage"
+
+#: src/library/panels.ts:27
+msgid "Documentary"
+msgstr "Documentaire"
+
+#: src/library/panels.ts:28
+msgid "Drama"
+msgstr "Drame"
+
+#: src/library/panels.ts:127
+msgid "Duration"
+msgstr "Durée"
+
+#: src/library/view.ts:96
+msgid "Explore"
+msgstr "Explorer"
+
+#: src/library/panels.ts:198
+msgid "Extra large"
+msgstr "Très grande"
+
+#: src/library/panels.ts:85
+#: src/library/panels.ts:86
+msgid "Filters"
+msgstr "Filtres"
+
+#: src/library/panels.ts:35
+msgid "Flea market"
+msgstr "Vide-grenier"
+
+#: src/library/view.ts:72
+msgid "FM"
+msgstr "VG"
+
+#: src/library/panels.ts:44
+msgid "Format"
+msgstr "Support"
+
+#: src/library/panels.ts:98
+msgid "From"
+msgstr "De"
+
+#: src/library/panels.ts:43
+msgid "Genre"
+msgstr "Genre"
+
+#: src/library/panels.ts:33
+msgid "Gift"
+msgstr "Cadeau"
+
+#: src/library/view.ts:44
+msgid "Grid"
+msgstr "Grille"
+
+#: src/library/panels.ts:178
+msgid "Grid density"
+msgstr "Densité de la grille"
+
+#: src/library/panels.ts:201
+msgid "Language"
+msgstr "Langue"
+
+#: src/library/panels.ts:198
+msgid "Large"
+msgstr "Grande"
+
+#: src/library/view.ts:95
+msgid "Library"
+msgstr "Bibliothèque"
+
+#: src/library/view.ts:44
+msgid "List"
+msgstr "Liste"
+
+#: src/library/view.ts:94
+msgid "Main navigation"
+msgstr "Navigation principale"
+
+#: src/library/view.ts:103
+msgid "Manual entry"
+msgstr "Saisie libre"
+
+#: src/library/panels.ts:72
+msgid "Max."
+msgstr "Max."
+
+#: src/library/panels.ts:72
+msgid "Min."
+msgstr "Min."
+
+#: src/library/panels.ts:20
+msgid "Movies"
+msgstr "Films"
+
+#: src/library/view.ts:27
+#: src/library/view.ts:63
+msgid "My library"
+msgstr "Ma vidéothèque"
+
+#: src/library/view.ts:75
+msgid "No image"
+msgstr "Sans image"
+
+#: src/library/view.ts:83
+msgid "No results"
+msgstr "Aucun résultat"
+
+#: src/library/view.ts:55
+msgid "Pause filters"
+msgstr "Suspendre les filtres"
+
+#: src/library/view.ts:106
+msgid "Preview of ways to add items. Adding to your collection will be available soon."
+msgstr "Aperçu des modes d’ajout. L’ajout à la collection sera disponible prochainement."
+
+#: src/library/panels.ts:97
+#: src/library/panels.ts:125
+msgid "Release year"
+msgstr "Année de sortie"
+
+#: src/library/panels.ts:103
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: src/library/view.ts:88
+msgid "Reset filters"
+msgstr "Réinitialiser les filtres"
+
+#: src/library/view.ts:55
+msgid "Resume filters"
+msgstr "Rétablir les filtres"
+
+#: src/library/view.ts:39
+msgid "Scan a barcode"
+msgstr "Scanner un code-barres"
+
+#: src/library/panels.ts:30
+msgid "Science fiction"
+msgstr "Science-fiction"
+
+#: src/library/panels.ts:21
+msgid "Series"
+msgstr "Séries"
+
+#: src/library/view.ts:52
+msgid "Some results are hidden by filters."
+msgstr "Des résultats sont masqués par les filtres."
+
+#: src/library/panels.ts:139
+#: src/library/panels.ts:145
+msgid "Sort"
+msgstr "Trier"
+
+#: src/library/panels.ts:156
+msgid "Sort order"
+msgstr "Sens du tri"
+
+#: src/library/panels.ts:45
+msgid "Source"
+msgstr "Provenance"
+
+#: src/library/panels.ts:199
+msgid "Spacious"
+msgstr "Aérée"
+
+#: src/library/panels.ts:198
+#: src/library/panels.ts:199
+msgid "Standard"
+msgstr "Standard"
+
+#: src/library/panels.ts:34
+msgid "Store"
+msgstr "Magasin"
+
+#: src/library/panels.ts:178
+msgid "Text size"
+msgstr "Taille du texte"
+
+#: src/library/panels.ts:124
+msgid "Title"
+msgstr "Titre"
+
+#: src/library/view.ts:37
+msgid "Title, year, person…"
+msgstr "Titre, année, personne…"
+
+#: src/library/panels.ts:99
+msgid "To"
+msgstr "À"
+
+#: src/library/view.ts:84
+msgid "Try a different combination of filters."
+msgstr "Essaie une autre combinaison de critères."
+
+#: src/library/panels.ts:42
+msgid "Type"
+msgstr "Type"

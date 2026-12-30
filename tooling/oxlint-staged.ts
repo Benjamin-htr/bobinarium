@@ -1,5 +1,7 @@
 import { defineConfig } from "oxlint"
 
+// The hook sees only staged files, so rules that need the full TypeScript project
+// belong in oxlint.config.ts. That config also imports these shared rules.
 export default defineConfig({
   plugins: ["typescript", "oxc", "unicorn"],
   rules: {

@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempDisposableSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { tmpdir } from "node:os"
 
-// Read the index, including partial hunks, without changing the working tree.
+// NUL separators preserve paths containing whitespace or newlines.
 const files = execFileSync("git", ["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"], {
   encoding: "utf8",
 })
@@ -11,6 +11,7 @@ const files = execFileSync("git", ["diff", "--cached", "--name-only", "--diff-fi
   .filter(
     (file) =>
       /\.(?:[cm]?[jt]sx?|jsonc?|ya?ml|css|html|md)$/.test(file) &&
+      // pnpm and the API generator own the formatting of these files.
       ![
         "pnpm-lock.yaml",
         "packages/api-client/openapi.json",
@@ -18,6 +19,8 @@ const files = execFileSync("git", ["diff", "--cached", "--name-only", "--diff-fi
       ].includes(file),
   )
 if (files.length) {
+  // Read each file from the Git index so unstaged edits in a partially staged
+  // file cannot change the result of the hook.
   const snapshot = mkdtempDisposableSync(join(tmpdir(), "bobinarium-index-"))
   try {
     for (const file of files) {
@@ -28,6 +31,7 @@ if (files.length) {
         execFileSync("git", ["show", ":" + file], { maxBuffer: 16 * 1024 * 1024 }),
       )
     }
+    // Resolve tools and configs from the workspace, then run them inside the snapshot.
     const run = (tool, args) =>
       execFileSync(resolve("node_modules/.bin", tool), args, {
         cwd: snapshot.path,
