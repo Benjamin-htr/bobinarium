@@ -24,7 +24,7 @@ const paths = (...args) =>
 const save = (path, data) => writeFileSync(path, JSON.stringify(data, null, 2))
 const source = /^(?:(?:apps|packages)\/[^/]+\/src\/|tooling\/pilot\/).*\.ts$/
 const snapshotFile =
-  /^(?:(?:apps|packages)\/[^/]+\/src\/.*\.(?:[cm]?[jt]sx?|json|css|svg)|(?:(?:apps|packages)\/[^/]+\/)?(?:package|tsconfig[^/]*)\.json|vitest\.config\.ts|tooling\/.*\.(?:ts|mjs))$/
+  /^(?:(?:apps|packages)\/[^/]+\/src\/.*\.(?:[cm]?[jt]sx?|json|css|svg|po)|(?:(?:apps|packages)\/[^/]+\/)?(?:package|tsconfig[^/]*)\.json|apps\/web\/lingui(?:-plugin|\.config)\.ts|vitest\.config\.ts|tooling\/.*\.(?:ts|mjs))$/
 
 function moduleOf(file) {
   if (!source.test(file) || file.startsWith("packages/api-client/")) return

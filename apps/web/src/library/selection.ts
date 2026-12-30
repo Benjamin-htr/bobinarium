@@ -1,3 +1,4 @@
+import type { Locale } from "../i18n/locale.ts"
 import { Schema } from "effect"
 
 export interface Work {
@@ -63,8 +64,18 @@ const normalize = (text: string) =>
     .replace(/œ/g, "oe")
     .replace(/[^\p{L}\d]+/gu, " ")
     .trim()
-const collator = new Intl.Collator("fr", { sensitivity: "base", numeric: true })
-export function select(works: readonly Work[], query: string, filters: Filters, sort: Sort) {
+const optionsForSort = { sensitivity: "base", numeric: true } as const
+const collators = {
+  fr: new Intl.Collator("fr", optionsForSort),
+  en: new Intl.Collator("en", optionsForSort),
+}
+export function select(
+  works: readonly Work[],
+  query: string,
+  filters: Filters,
+  sort: Sort,
+  locale: Locale = "fr",
+) {
   const terms = normalize(query).split(" ")
   return works
     .flatMap((w) => {
@@ -87,7 +98,7 @@ export function select(works: readonly Work[], query: string, filters: Filters, 
       const diff =
         typeof x === "number" && typeof y === "number"
           ? x - y
-          : collator.compare(String(x), String(y))
+          : collators[locale].compare(String(x), String(y))
       return sort.descending ? -diff : diff
     })
 }

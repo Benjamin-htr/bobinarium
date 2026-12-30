@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "i18n:extract": "lingui extract --clean",
+    "i18n:check": "lingui check sync --clean && lingui check missing --locale fr --mode catalog"
   },
   "dependencies": {
     "@bobinarium/api-client": "workspace:*",
@@ -12,10 +14,13 @@
     "@fontsource-variable/dm-sans": "catalog:",
     "@fontsource-variable/fraunces": "catalog:",
     "@fontsource/ibm-plex-mono": "catalog:",
+    "@lingui/core": "catalog:",
     "effect": "catalog:",
     "yumcss": "catalog:"
   },
   "devDependencies": {
+    "@lingui/cli": "catalog:dev",
+    "@lingui/vite-plugin": "catalog:dev",
     "vite": "catalog:dev"
   }
 }

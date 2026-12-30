@@ -1,0 +1,435 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-29 11:23+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fr\n"
+
+#: src/catalogue.ts:121
+msgid "Add"
+msgstr "Ajouter"
+
+#: src/catalogue.ts:172
+msgid "Additional information."
+msgstr "Les informations complémentaires."
+
+#: src/catalogue.ts:146
+msgid "Alerts"
+msgstr "Alertes"
+
+#: src/catalogue.ts:452
+msgid "Archived"
+msgstr "Archivé"
+
+#: src/catalogue.ts:446
+msgid "Available"
+msgstr "Disponible"
+
+#: src/catalogue.ts:159
+msgid "Badges"
+msgstr "Badges"
+
+#: src/catalogue.ts:165
+msgid "Book"
+msgstr "Livre"
+
+#: src/catalogue.ts:359
+msgid "Bordered"
+msgstr "Encadrée"
+
+#: src/catalogue.ts:102
+msgid "Button groups"
+msgstr "Groupes de boutons"
+
+#: src/catalogue.ts:152
+msgid "Buttons"
+msgstr "Boutons"
+
+#: src/catalogue.ts:162
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/catalogue.ts:142
+msgid "Charcoal"
+msgstr "Charbon"
+
+#: src/catalogue.ts:479
+msgid "Check the highlighted fields."
+msgstr "Vérifie les champs signalés."
+
+#: src/catalogue.ts:365
+msgid "Clear search"
+msgstr "Effacer la recherche"
+
+#: src/catalogue.ts:340
+msgid "Click a field to test focus."
+msgstr "Clique dans un champ pour tester le focus."
+
+#: src/catalogue.ts:503
+msgid "Close"
+msgstr "Fermer"
+
+#: src/catalogue.ts:132
+msgid "Compact"
+msgstr "Compact"
+
+#: src/catalogue.ts:122
+#: src/catalogue.ts:161
+msgid "Confirm"
+msgstr "Valider"
+
+#: src/catalogue.ts:125
+msgid "Continue"
+msgstr "Continuer"
+
+#: src/catalogue.ts:110
+#: src/catalogue.ts:141
+msgid "Coral"
+msgstr "Corail"
+
+#: src/catalogue.ts:522
+msgid "Current selection"
+msgstr "Sélection actuelle"
+
+#: src/catalogue.ts:112
+msgid "Danger"
+msgstr "Danger"
+
+#: src/catalogue.ts:168
+msgid "Day"
+msgstr "Jour"
+
+#: src/catalogue.ts:169
+msgid "Details"
+msgstr "Détails"
+
+#: src/catalogue.ts:434
+msgid "Draft"
+msgstr "Brouillon"
+
+#: src/catalogue.ts:221
+msgid "E.g. 1983"
+msgstr "Ex. 1983"
+
+#: src/catalogue.ts:221
+msgid "E.g. Les Compères"
+msgstr "Ex. Les Compères"
+
+#: src/catalogue.ts:126
+msgid "Edit"
+msgstr "Modifier"
+
+#: src/catalogue.ts:176
+msgid "Edit selection"
+msgstr "Modifier la sélection"
+
+#: src/catalogue.ts:383
+msgid "Enlarge text"
+msgstr "Agrandir le texte"
+
+#: src/catalogue.ts:225
+msgid "Enter four digits."
+msgstr "Saisis quatre chiffres."
+
+#: src/catalogue.ts:479
+msgid "Error"
+msgstr "Erreur"
+
+#: src/catalogue.ts:154
+msgid "Fields"
+msgstr "Champs"
+
+#: src/catalogue.ts:118
+msgid "Framed"
+msgstr "Encadré"
+
+#: src/catalogue.ts:353
+msgid "From"
+msgstr "De"
+
+#: src/catalogue.ts:165
+msgid "Grid"
+msgstr "Grille"
+
+#: src/catalogue.ts:251
+msgid "Guichet"
+msgstr "Guichet"
+
+#: src/catalogue.ts:136
+msgid "Horizontal"
+msgstr "Horizontal"
+
+#: src/catalogue.ts:275
+msgid "Hover, use Tab or hold a button to test its states."
+msgstr "Survole, utilise Tab ou maintiens un bouton pour tester ses états."
+
+#: src/catalogue.ts:153
+msgid "Icon buttons"
+msgstr "Boutons icônes"
+
+#: src/catalogue.ts:166
+msgid "Image"
+msgstr "Image"
+
+#: src/catalogue.ts:478
+msgid "In progress"
+msgstr "En cours"
+
+#: src/catalogue.ts:485
+msgid "Information"
+msgstr "Information"
+
+#: src/catalogue.ts:109
+#: src/catalogue.ts:140
+msgid "Ink"
+msgstr "Encre"
+
+#: src/catalogue.ts:359
+msgid "Inline"
+msgstr "En ligne"
+
+#: src/catalogue.ts:481
+msgid "Inline message"
+msgstr "Message en ligne"
+
+#: src/catalogue.ts:135
+msgid "Inset label"
+msgstr "Étiquette intégrée"
+
+#: src/catalogue.ts:104
+msgid "Joined"
+msgstr "Joints"
+
+#: src/catalogue.ts:255
+msgid "Language"
+msgstr "Langue"
+
+#: src/catalogue.ts:167
+msgid "Large"
+msgstr "Grand"
+
+#: src/catalogue.ts:233
+msgid "Last button pressed"
+msgstr "Dernier bouton activé"
+
+#: src/catalogue.ts:150
+msgid "Learn more"
+msgstr "En savoir plus"
+
+#: src/catalogue.ts:252
+msgid "Library"
+msgstr "Vidéothèque"
+
+#: src/catalogue.ts:116
+msgid "Lines"
+msgstr "Filets"
+
+#: src/catalogue.ts:165
+msgid "List"
+msgstr "Liste"
+
+#: src/catalogue.ts:469
+msgid "Markers"
+msgstr "Marqueurs"
+
+#: src/catalogue.ts:167
+msgid "Medium"
+msgstr "Moyen"
+
+#: src/catalogue.ts:160
+msgid "Modal panel"
+msgstr "Panneau modal"
+
+#: src/catalogue.ts:168
+msgid "Month"
+msgstr "Mois"
+
+#: src/catalogue.ts:190
+msgid "Multiple choice"
+msgstr "Choix multiples"
+
+#: src/catalogue.ts:175
+msgid "New"
+msgstr "Nouveau"
+
+#: src/catalogue.ts:525
+msgid "No selection"
+msgstr "Aucune sélection"
+
+#: src/catalogue.ts:169
+msgid "Notes"
+msgstr "Notes"
+
+#: src/catalogue.ts:384
+msgid "Notifications"
+msgstr "Notifications"
+
+#: src/catalogue.ts:380
+msgid "Options"
+msgstr "Options"
+
+#: src/catalogue.ts:134
+msgid "Outline label"
+msgstr "Étiquette à cheval"
+
+#: src/catalogue.ts:169
+msgid "Overview"
+msgstr "Aperçu"
+
+#: src/catalogue.ts:130
+msgid "Palettes"
+msgstr "Palettes"
+
+#: src/catalogue.ts:111
+msgid "Paper"
+msgstr "Papier"
+
+#: src/catalogue.ts:440
+msgid "Pending"
+msgstr "En attente"
+
+#: src/catalogue.ts:106
+msgid "Perforated"
+msgstr "Perforés"
+
+#: src/catalogue.ts:173
+msgid "Personal notes."
+msgstr "Les annotations personnelles."
+
+#: src/catalogue.ts:127
+msgid "Photo"
+msgstr "Photo"
+
+#: src/catalogue.ts:265
+msgid "Primitives"
+msgstr "Primitives"
+
+#: src/catalogue.ts:117
+msgid "Punched"
+msgstr "Poinçonné"
+
+#: src/catalogue.ts:351
+msgid "Range"
+msgstr "Intervalle"
+
+#: src/catalogue.ts:143
+msgid "Red"
+msgstr "Rouge"
+
+#: src/catalogue.ts:144
+msgid "Sage"
+msgstr "Sauge"
+
+#: src/catalogue.ts:147
+msgid "Saved"
+msgstr "Enregistré"
+
+#: src/catalogue.ts:124
+msgid "Scan"
+msgstr "Scanner"
+
+#: src/catalogue.ts:123
+msgid "Search"
+msgstr "Rechercher"
+
+#: src/catalogue.ts:138
+msgid "Search fields"
+msgstr "Recherche"
+
+#: src/catalogue.ts:364
+msgid "Search…"
+msgstr "Rechercher…"
+
+#: src/catalogue.ts:157
+msgid "Segmented control"
+msgstr "Contrôle segmenté"
+
+#: src/catalogue.ts:155
+msgid "Selection"
+msgstr "Sélection"
+
+#: src/catalogue.ts:105
+msgid "Separate"
+msgstr "Séparés"
+
+#: src/catalogue.ts:151
+msgid "Show less"
+msgstr "Réduire"
+
+#: src/catalogue.ts:115
+msgid "Simple"
+msgstr "Simple"
+
+#: src/catalogue.ts:375
+msgid "Single choice"
+msgstr "Choix unique"
+
+#: src/catalogue.ts:167
+msgid "Small"
+msgstr "Petit"
+
+#: src/catalogue.ts:166
+msgid "Sound"
+msgstr "Son"
+
+#: src/catalogue.ts:131
+msgid "Standard"
+msgstr "Standard"
+
+#: src/catalogue.ts:129
+msgid "Styles"
+msgstr "Décors"
+
+#: src/catalogue.ts:156
+msgid "Switch"
+msgstr "Interrupteur"
+
+#: src/catalogue.ts:158
+msgid "Tabs"
+msgstr "Onglets"
+
+#: src/catalogue.ts:166
+msgid "Text"
+msgstr "Texte"
+
+#: src/catalogue.ts:171
+msgid "The essentials at a glance."
+msgstr "L’essentiel en un coup d’œil."
+
+#: src/catalogue.ts:164
+msgid "Title"
+msgstr "Titre"
+
+#: src/catalogue.ts:354
+msgid "To"
+msgstr "À"
+
+#: src/catalogue.ts:163
+msgid "Unavailable"
+msgstr "Indisponible"
+
+#: src/catalogue.ts:137
+msgid "Vertical"
+msgstr "Vertical"
+
+#: src/catalogue.ts:149
+msgid "Waiting for confirmation."
+msgstr "En attente de confirmation."
+
+#: src/catalogue.ts:168
+msgid "Week"
+msgstr "Semaine"
+
+#: src/catalogue.ts:133
+msgid "With icon"
+msgstr "Avec icône"
+
+#: src/catalogue.ts:347
+msgid "Year"
+msgstr "Année"
+
+#: src/catalogue.ts:148
+msgid "Your changes have been saved."
+msgstr "Les modifications ont été enregistrées."

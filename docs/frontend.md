@@ -14,8 +14,16 @@ Use short ticket perforations and a single header edge. Ticket buttons lose thei
 - Keep shared artwork in `packages/ui/public/art`. Vite serves it under `/art/`. Check the production preview for missing assets and token values. YumCSS converts camelCase custom property names to kebab-case.
 - Keep the engine, analyzer and Oxlint plugin on the same release. Run `pnpm lint` for extraction checks. Project Codex sessions can inspect styles with the YumCSS MCP server configured in `.codex/config.toml`. Use `pnpm yumcss:mcp` to launch it manually over stdio.
 - Prefer `effect/ui/kit` for behavior. Keep the state of Switch and Drawer in the owning screen. The kit handles focus, dismissal and swiping. Keep simple views pure. Recheck all three behaviors on Effect upgrades.
-- `apps/web` supplies French labels and accessible names from dictionaries, prepares display data, owns drafts and runs storage commands. Only local display preferences survive reload. A denied or invalid storage read falls back to defaults. The UI remains usable if a write fails.
+- `apps/web` supplies localized labels and accessible names, prepares display data, owns drafts and runs storage commands. Only local display preferences survive reload. A denied or invalid storage read falls back to defaults. The UI remains usable if a write fails.
 - The library uses fictional data. Some covers reference external images from Doop. Missing images have a local fallback. Disabled controls represent deferred flows. The API diagnostic remains at `/status`.
+
+## Translations
+
+Write English source messages in the view with the Lingui `msg` macro and the screen’s `translatorFor(locale)`. Resolve messages during rendering, including accessible names and dialog controls. Use a tagged ICU message with a separate `values` object for counts so mutation instrumentation preserves the static message. Specify an exact zero when French requires a plural at zero. Keep translated display text separate from filter values.
+
+1. Run `pnpm i18n:extract` at the workspace root after changing messages. The library and the development catalogue have separate extraction scopes in `apps/web/lingui.config.ts`.
+2. Translate the French `msgstr` entries under `apps/web/src/locales/fr`. Preserve placeholders. Commit both locales. Vite compiles the PO files on import.
+3. Run `pnpm i18n:check` or `pnpm check`. Both detect stale catalogues and check French entries before English fallback. Review both languages in the display panel and use the independent selector on `/guichet`.
 
 ## Manual review for agents
 

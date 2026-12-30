@@ -18,9 +18,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:integration": "vitest run integration",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm knip && pnpm api:check && pnpm test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm knip && pnpm i18n:check && pnpm api:check && pnpm test",
     "test:explore": "vitest run --mode explore",
-    "test:mutation": "node tooling/mutation.mjs"
+    "test:mutation": "node tooling/mutation.mjs",
+    "i18n:extract": "pnpm --filter @bobinarium/web i18n:extract",
+    "i18n:check": "pnpm --filter @bobinarium/web i18n:check"
   },
   "devDependencies": {
     "@commitlint/cli": "catalog:dev",

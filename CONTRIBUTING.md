@@ -1,6 +1,6 @@
 # Contributing to Bobinarium
 
-Follow [Getting started](README.md#getting-started) from the workspace root. Use English for documentation, code, tests and commit messages. Guichet uses French dictionaries and localized sample metadata. Follow the [frontend review](docs/frontend.md) for visual changes. The local specifications under `specs/` are untracked and keep their original language.
+Follow [Getting started](README.md#getting-started) from the workspace root. Use English for documentation, code, tests and commit messages. Guichet uses English source messages and French translations. Follow the [translation workflow](docs/frontend.md#translations) and keep sample metadata in its original language. Follow the [frontend review](docs/frontend.md) for visual changes. The local specifications under `specs/` are untracked and keep their original language.
 
 ## Dependencies
 

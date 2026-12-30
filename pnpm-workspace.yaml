@@ -15,6 +15,7 @@ catalog:
   "@fontsource-variable/dm-sans": ^6.0.0
   "@fontsource-variable/fraunces": ^6.0.0
   "@fontsource/ibm-plex-mono": ^6.0.0
+  "@lingui/core": 6.13.0
   effect: "4.2.1"
   yumcss: "0.2.6"
 
@@ -25,6 +26,8 @@ catalogs:
     "@commitlint/config-conventional": "21.3.0"
     "@effect/tsgo": "0.79.0"
     "@effect/vitest": "4.2.1"
+    "@lingui/cli": 6.13.0
+    "@lingui/vite-plugin": 6.13.0
     "@stryker-mutator/core": 10.2.0
     "@stryker-mutator/vitest-runner": 10.2.0
     "@types/node": "24"

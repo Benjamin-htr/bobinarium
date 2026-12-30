@@ -1,6 +1,7 @@
 import { Effect, Layer } from "effect"
 import { BrowserHost } from "effect/ui/html"
 import { Msg, Save } from "./model.ts"
+import { detect } from "../i18n/locale.ts"
 import { read, save } from "./preferences.ts"
 import { Library } from "./view.ts"
 
@@ -12,8 +13,8 @@ const live = Save.toLayer(
     }),
   ),
 )
-BrowserHost.mount(Library, read(), document.body).pipe(
-  Layer.provide(live),
-  Layer.launch,
-  Effect.runFork,
-)
+BrowserHost.mount(
+  Library,
+  { ...read(), detected: detect(navigator.languages) },
+  document.body,
+).pipe(Layer.provide(live), Layer.launch, Effect.runFork)

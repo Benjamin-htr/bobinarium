@@ -121,7 +121,7 @@ it.prop(
   },
 )
 it.prop(
-  "persists both preferences independently without touching other storage",
+  "persists all preferences independently without touching other storage",
   [Preferences],
   ([prefs]) => {
     const data = new Map<string, string>()
@@ -175,7 +175,7 @@ it.effect("only applies pending display and sort options on confirmation", () =>
   Effect.gen(function* () {
     const story = yield* Story.make(Library, defaults)
     const sort = { field: "year", descending: true } as const
-    const display = { size: 2, density: 0 } as const
+    const display = { size: 2, density: 0, language: "en" } as const
     story.send(Msg.EditSort({ value: sort })).send(Msg.Dismiss())
     expect(story.model.sort).toEqual(initialSort)
     expect(story.model.sortDraft).toBeNull()
@@ -191,3 +191,22 @@ it.effect("only applies pending display and sort options on confirmation", () =>
     expect(story.model.displayDraft).toBeNull()
   }),
 )
+
+it("keeps the previous display settings when upgrading to automatic language selection", () => {
+  expect(read(() => ({ getItem: () => '{"density":0,"size":2}', setItem: () => {} }))).toEqual({
+    density: 0,
+    size: 2,
+    language: "auto",
+  })
+})
+
+it("reads each persisted language independently of the schema generator", () => {
+  const stored = (language: string) =>
+    read(() => ({
+      getItem: () => JSON.stringify({ language, size: 1, density: 2 }),
+      setItem: () => {},
+    }))
+  for (const language of ["auto", "fr", "en"])
+    expect(stored(language)).toEqual({ language, size: 1, density: 2 })
+  expect(stored("unknown")).toEqual(defaults)
+})
