@@ -5,7 +5,7 @@ if (location.pathname === "/status") {
   document.title = "Bobinarium · Service status"
   await import("./status.ts")
 } else {
-  await import("./guichet.ts")
+  await import("./presentation.ts")
   if (import.meta.env.DEV && location.pathname === "/guichet") {
     await import("./mount-catalogue.ts")
   } else {

@@ -18,7 +18,7 @@ export const Library = library((h, m) => {
     select(works, m.query, clear, m.sort, locale).length > results.length
   const prefs = m.displayDraft ?? m.preferences
   return h.main
-    .class(layout.guichet)
+    .class(layout.library)
     .attr("data-size", String(prefs.size))
     .attr("data-density", String(prefs.density))
     .children(

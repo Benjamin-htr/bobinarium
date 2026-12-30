@@ -5,10 +5,10 @@ import { HtmlLocator, HtmlScene, HtmlPlay } from "effect/ui/html/testing"
 import { Locator, Story, TestHost } from "effect/ui/testing"
 import { expect } from "vitest"
 import { Library } from "./view.ts"
-import { activeLocale, defaults, Msg, Save } from "./model.ts"
+import { activeLocale, defaults, Msg, SavePreferences } from "./model.ts"
 import { clear } from "./selection.ts"
 
-const saveLayer = Save.toLayer(Effect.succeed(() => Effect.succeed(Msg.Saved())))
+const saveLayer = SavePreferences.toLayer(Effect.succeed(() => Effect.succeed(Msg.Saved())))
 
 it.effect(
   "only switches on confirmation and keeps the query, filters and sort across languages",
@@ -27,14 +27,17 @@ it.effect(
       story.send(Msg.Pause()).send(Msg.EditDisplay({ value: english }))
 
       expect(activeLocale(story.model)).toBe("fr")
-      story.send(Msg.ApplyDisplay()).expectExact(Save.make(english)).resolve(Save, Msg.Saved())
+      story
+        .send(Msg.ApplyDisplay())
+        .expectExact(SavePreferences.make(english))
+        .resolve(SavePreferences, Msg.Saved())
       expect(activeLocale(story.model)).toBe("en")
 
       expect(story.model).toMatchObject({ query: "Knock", filters, sort, paused: true })
       story
         .send(Msg.EditDisplay({ value: defaults }))
         .send(Msg.ApplyDisplay())
-        .resolve(Save, Msg.Saved())
+        .resolve(SavePreferences, Msg.Saved())
       expect(activeLocale(story.model)).toBe("fr")
     }),
 )

@@ -1,5 +1,5 @@
 import { css } from "./styling/css.ts"
-export const guichet = css.class({
+export const library = css.class({
   paddingBottom: "calc(7rem + env(safe-area-inset-bottom))",
   "--width": "clamp(6.6rem, 14vw, 11rem)",
   "--spacing": "var(--gap)",

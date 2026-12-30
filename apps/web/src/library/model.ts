@@ -40,7 +40,7 @@ export const Msg = UiSchema.TaggedEnum({
   Saved: {},
 })
 export type Msg = typeof Msg.Type
-export class Save extends Command.Service<Save>()("guichet/Save", {
+export class SavePreferences extends Command.Service<SavePreferences>()("library/SavePreferences", {
   args: Preferences.fields,
   success: Msg,
   mode: "queue",
@@ -80,7 +80,7 @@ export function library(view: (h: Html.H<Msg>, m: Model) => View.Content<Msg>) {
       ApplySort: ($) => $.evolve({ ...closed, sort: $.model.sortDraft ?? $.model.sort }),
       ApplyDisplay: ($) => {
         const preferences = $.model.displayDraft ?? $.model.preferences
-        return $.evolve({ ...closed, preferences }).run(Save.make(preferences))
+        return $.evolve({ ...closed, preferences }).run(SavePreferences.make(preferences))
       },
       Pause: ($) => $.evolve({ paused: !$.model.paused }),
       Reset: ($) => $.evolve({ paused: false, filters: clear }),

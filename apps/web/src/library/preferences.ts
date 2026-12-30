@@ -1,7 +1,8 @@
 import { Schema } from "effect"
 import { defaults, Preferences } from "./model.ts"
 
-const key = "guichet.preferences"
+const key = "bobinarium.preferences"
+const legacyKey = "guichet.preferences"
 type StorageProvider = () => Pick<Storage, "getItem" | "setItem">
 const browserStorage = () => localStorage
 const decode = Schema.decodeUnknownSync(
@@ -14,7 +15,8 @@ const decode = Schema.decodeUnknownSync(
 )
 export function read(provider: StorageProvider = browserStorage) {
   try {
-    const value = provider().getItem(key)
+    const storage = provider()
+    const value = storage.getItem(key) ?? storage.getItem(legacyKey)
     return value === null ? defaults : { ...defaults, ...decode(value) }
   } catch {
     return defaults

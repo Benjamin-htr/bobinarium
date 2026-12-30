@@ -7,7 +7,7 @@ The server is a modular monolith. The web app and future native client share bus
 | apps/api            | HTTP and service composition            | core, api-client in tests    |
 | apps/web            | Components and browser adapters         | core, api-client, design, ui |
 | packages/core       | Rules, use cases and ports              | None                         |
-| packages/ui         | Guichet web presentation                | design                       |
+| packages/ui         | Guichet design system for the web       | design                       |
 | packages/design     | Platform-independent design tokens      | None                         |
 | packages/api-client | Generated HTTP client and fetch adapter | None                         |
 

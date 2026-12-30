@@ -1,11 +1,11 @@
 import { Effect, Layer } from "effect"
 import { BrowserHost } from "effect/ui/html"
-import { Msg, Save } from "./model.ts"
+import { Msg, SavePreferences } from "./model.ts"
 import { detect } from "../i18n/locale.ts"
 import { read, save } from "./preferences.ts"
 import { Library } from "./view.ts"
 
-const live = Save.toLayer(
+const live = SavePreferences.toLayer(
   Effect.succeed((preferences) =>
     Effect.sync(() => {
       save(preferences)

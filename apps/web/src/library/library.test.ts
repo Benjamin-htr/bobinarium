@@ -4,7 +4,7 @@ import { Effect, Schema } from "effect"
 import { Story } from "effect/ui/testing"
 import { clear, count, select, initialSort, type Work } from "./selection.ts"
 import { Library } from "./view.ts"
-import { Msg, defaults, Preferences, Save } from "./model.ts"
+import { Msg, defaults, Preferences, SavePreferences } from "./model.ts"
 import { read, save } from "./preferences.ts"
 import { works } from "./fixtures.ts"
 
@@ -131,7 +131,7 @@ it.prop(
     })
     save(prefs, store)
     expect(read(store)).toEqual(prefs)
-    expect([...data.keys()]).toEqual(["guichet.preferences"])
+    expect([...data.keys()]).toEqual(["bobinarium.preferences"])
   },
 )
 it("tolerates blocked storage and invalid settings", () => {
@@ -186,18 +186,27 @@ it.effect("only applies pending display and sort options on confirmation", () =>
     expect(story.model.preferences).toEqual(defaults)
     expect(story.model.displayDraft).toBeNull()
     story.send(Msg.EditDisplay({ value: display })).send(Msg.ApplyDisplay())
-    story.resolve(Save, Msg.Saved())
+    story.resolve(SavePreferences, Msg.Saved())
     expect(story.model.preferences).toEqual(display)
     expect(story.model.displayDraft).toBeNull()
   }),
 )
 
-it("keeps the previous display settings when upgrading to automatic language selection", () => {
-  expect(read(() => ({ getItem: () => '{"density":0,"size":2}', setItem: () => {} }))).toEqual({
-    density: 0,
-    size: 2,
-    language: "auto",
+it("reads legacy preferences until the first save under the application key", () => {
+  const legacy = "guichet.preferences"
+  const data = new Map([[legacy, '{"density":0,"size":2}']])
+  const store = () => ({
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => data.set(key, value),
   })
+  expect(read(store)).toEqual({ density: 0, size: 2, language: "auto" })
+  const previous = { density: 0, size: 2, language: "en" } as const
+  data.set(legacy, JSON.stringify(previous))
+  expect(read(store)).toEqual(previous)
+  save(defaults, store)
+  expect(data.get(legacy)).toBe(JSON.stringify(previous))
+  expect(read(store)).toEqual(defaults)
+  expect(data.has("bobinarium.preferences")).toBe(true)
 })
 
 it("reads each persisted language independently of the schema generator", () => {

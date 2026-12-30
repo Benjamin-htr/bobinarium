@@ -2,7 +2,7 @@
 status: completed
 ---
 
-# Guichet internationalization
+# Web internationalization
 
 The library and the development catalogue ship English and French messages. The API diagnostic remains in English. This extends [0003](0003-guichet.md) to persist a language preference alongside text size and grid density.
 

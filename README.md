@@ -1,6 +1,6 @@
 # Bobinarium
 
-Bobinarium is a personal DVD and Blu-ray library. The Guichet grid uses a fictional collection. Only display preferences persist in this browser. The collection module counts works, editions and physical copies independently. Data entry and offline storage are planned for the next pilot.
+Bobinarium is a personal DVD and Blu-ray library. The library displays a fictional collection using the Guichet design system. Only display preferences persist in this browser. The collection module counts works, editions and physical copies independently. Data entry and offline storage are planned for the next pilot.
 
 ## Getting started
 

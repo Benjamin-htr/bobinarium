@@ -6,7 +6,7 @@ The official Doop canvas (`bEn9RStzHL`, page `3p_imw8ou0`) is the starting point
 
 Use short ticket perforations and a single header edge. Ticket buttons lose their shadow when pressed and move down 3 px unless reduced motion is enabled. Frame search on all four sides. Use the Doop outline variant for text and numeric fields. Place the paper tab across the top border, keep the twin coral rules and dotted baseline, and fill the punch mark on focus.
 
-- Keep platform-independent values in `@bobinarium/design/tokens`. The YumCSS preset emits scoped variables. `guichet.ts` loads local fonts.
+- Keep platform-independent values in `@bobinarium/design/tokens`. The YumCSS preset emits scoped variables. `presentation.ts` loads local fonts and activates the Guichet theme.
 - Choose semantic foreground and surface pairs from `packages/design/src/semantic.ts`. Check new pairs in `semantic.test.ts`. Keep raw values in `values.ts` and import through `@bobinarium/design/tokens`. Web conditions, globals and the single CSS instance live in `packages/ui/src/styling`.
 - Group a component by name under `packages/ui/src/components`. Keep its Effect UI view beside its `*.styles.ts` file. Name independent parts and attach classes directly, as in `search-field`. Select static variants by key, as in `badge`. Combine components with direct imports and expose the public API from `src/index.ts`. Screens stay in the app.
 - Put web presentation in `@bobinarium/ui`. Use the original Guichet SVGs. On cream, use a stamp-red mark and burgundy wordmark with clear space of at least one quarter of the mark width. Author missing symbols in the same style.
@@ -14,7 +14,7 @@ Use short ticket perforations and a single header edge. Ticket buttons lose thei
 - Keep shared artwork in `packages/ui/public/art`. Vite serves it under `/art/`. Check the production preview for missing assets and token values. YumCSS converts camelCase custom property names to kebab-case.
 - Keep the engine, analyzer and Oxlint plugin on the same release. Run `pnpm lint` for extraction checks. Project Codex sessions can inspect styles with the YumCSS MCP server configured in `.codex/config.toml`. Use `pnpm yumcss:mcp` to launch it manually over stdio.
 - Prefer `effect/ui/kit` for behavior. Keep the state of Switch and Drawer in the owning screen. The kit handles focus, dismissal and swiping. Keep simple views pure. Recheck all three behaviors on Effect upgrades.
-- `apps/web` supplies localized labels and accessible names, prepares display data, owns drafts and runs storage commands. Only local display preferences survive reload. A denied or invalid storage read falls back to defaults. The UI remains usable if a write fails.
+- `apps/web` supplies localized labels and accessible names, prepares display data, owns drafts and runs storage commands. The library saves display preferences under `bobinarium.preferences`. When this key is absent, it reads `guichet.preferences` for compatibility. Only an explicit save writes the new key. A denied or invalid storage read falls back to defaults. The UI remains usable if a write fails.
 - The library uses fictional data. Some covers reference external images from Doop. Missing images have a local fallback. Disabled controls represent deferred flows. The API diagnostic remains at `/status`.
 
 ## Translations

@@ -16,7 +16,7 @@ it("keeps core independent from the HTTP client", () => {
     /public/,
   )
 })
-it("restricts Guichet to public presentation dependencies", () => {
+it("restricts the UI package to public presentation dependencies", () => {
   const ui = "packages/ui/src/index.ts"
   expect(checkImport(ui, "@bobinarium/design/tokens", false)).toBeUndefined()
   expect(checkImport("apps/web/src/main.ts", "@bobinarium/ui", false)).toBeUndefined()
