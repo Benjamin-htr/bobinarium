@@ -5,6 +5,8 @@ import { join } from "node:path"
 import { OpenApi } from "effect/http-api"
 import { api } from "../apps/api/src/api.ts"
 
+// Generate both files together so the client always uses the current API definition.
+// In --check mode the tracked files stay untouched, even when they are stale.
 const snapshot = mkdtempDisposableSync(join(tmpdir(), "bobinarium-"))
 try {
   const dir = snapshot.path
